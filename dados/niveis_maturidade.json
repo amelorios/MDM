@@ -1,0 +1,26 @@
+[
+  {
+    "nivel": 0,
+    "descricao": "Não se aplica"
+  },
+  {
+    "nivel": 1,
+    "descricao": "Não iniciada"
+  },
+  {
+    "nivel": 2,
+    "descricao": "Em planejamento"
+  },
+  {
+    "nivel": 3,
+    "descricao": "Iniciada"
+  },
+  {
+    "nivel": 4,
+    "descricao": "Em execução"
+  },
+  {
+    "nivel": 5,
+    "descricao": "Institucionalizada"
+  }
+]

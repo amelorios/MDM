@@ -1,0 +1,22 @@
+[
+  {
+    "diagnostico": "Otimizado",
+    "nota_minima": 4.0,
+    "cor": "#10b981"
+  },
+  {
+    "diagnostico": "Sustentado",
+    "nota_minima": 3.0,
+    "cor": "#3b82f6"
+  },
+  {
+    "diagnostico": "Básico",
+    "nota_minima": 2.0,
+    "cor": "#f59e0b"
+  },
+  {
+    "diagnostico": "Limitado",
+    "nota_minima": 0.0,
+    "cor": "#ef4444"
+  }
+]

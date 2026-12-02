@@ -1,0 +1,219 @@
+[
+  {
+    "id": 1,
+    "dimensao_id": 1,
+    "nome": "1.1 Mecanismos de Liderança - Comitê Interno de Governança - CIG",
+    "descricao": null,
+    "ordem": 1
+  },
+  {
+    "id": 2,
+    "dimensao_id": 1,
+    "nome": "1.2 Área / Agente de Governança",
+    "descricao": null,
+    "ordem": 2
+  },
+  {
+    "id": 3,
+    "dimensao_id": 1,
+    "nome": "1.3 Planejamento Estratégico",
+    "descricao": null,
+    "ordem": 3
+  },
+  {
+    "id": 4,
+    "dimensao_id": 1,
+    "nome": "1.4 Gerenciamento de Processos",
+    "descricao": null,
+    "ordem": 4
+  },
+  {
+    "id": 5,
+    "dimensao_id": 1,
+    "nome": "1.5 Controle Interno",
+    "descricao": null,
+    "ordem": 5
+  },
+  {
+    "id": 6,
+    "dimensao_id": 1,
+    "nome": "1.6 Gestão de Riscos",
+    "descricao": null,
+    "ordem": 6
+  },
+  {
+    "id": 7,
+    "dimensao_id": 1,
+    "nome": "1.7 Ética e Integridade Pública",
+    "descricao": null,
+    "ordem": 7
+  },
+  {
+    "id": 8,
+    "dimensao_id": 1,
+    "nome": "1.8 Integridade Privada",
+    "descricao": null,
+    "ordem": 8
+  },
+  {
+    "id": 9,
+    "dimensao_id": 1,
+    "nome": "1.9 Transparência",
+    "descricao": null,
+    "ordem": 9
+  },
+  {
+    "id": 10,
+    "dimensao_id": 1,
+    "nome": "1.10 Ouvidoria",
+    "descricao": null,
+    "ordem": 10
+  },
+  {
+    "id": 11,
+    "dimensao_id": 1,
+    "nome": "1.11 Correição",
+    "descricao": null,
+    "ordem": 11
+  },
+  {
+    "id": 12,
+    "dimensao_id": 1,
+    "nome": "1.12 Conformidade",
+    "descricao": null,
+    "ordem": 12
+  },
+  {
+    "id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13 Governança de Pessoas",
+    "descricao": null,
+    "ordem": 13
+  },
+  {
+    "id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14 Governança de Dados",
+    "descricao": null,
+    "ordem": 14
+  },
+  {
+    "id": 15,
+    "dimensao_id": 1,
+    "nome": "1.15 Governança nas Contratações",
+    "descricao": null,
+    "ordem": 15
+  },
+  {
+    "id": 16,
+    "dimensao_id": 1,
+    "nome": "1.16 Governança de Serviços",
+    "descricao": null,
+    "ordem": 16
+  },
+  {
+    "id": 17,
+    "dimensao_id": 1,
+    "nome": "1.17 Inovação",
+    "descricao": null,
+    "ordem": 17
+  },
+  {
+    "id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18 Indicadores - Governança",
+    "descricao": null,
+    "ordem": 18
+  },
+  {
+    "id": 19,
+    "dimensao_id": 2,
+    "nome": "2.1 Governança Ambiental",
+    "descricao": null,
+    "ordem": 19
+  },
+  {
+    "id": 20,
+    "dimensao_id": 2,
+    "nome": "2.2 Plano de Logística Sustentável (PLS)",
+    "descricao": null,
+    "ordem": 20
+  },
+  {
+    "id": 21,
+    "dimensao_id": 2,
+    "nome": "2.3 Redução de Consumo",
+    "descricao": null,
+    "ordem": 21
+  },
+  {
+    "id": 22,
+    "dimensao_id": 2,
+    "nome": "2.4 Infraestrutura e saneamento",
+    "descricao": null,
+    "ordem": 22
+  },
+  {
+    "id": 23,
+    "dimensao_id": 2,
+    "nome": "2.5 Impacto Ambiental das Políticas Públicas",
+    "descricao": null,
+    "ordem": 23
+  },
+  {
+    "id": 24,
+    "dimensao_id": 2,
+    "nome": "2.6 Modelos de Sustentabilidade Ambiental",
+    "descricao": null,
+    "ordem": 24
+  },
+  {
+    "id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7 Indicadores - Ambiental",
+    "descricao": null,
+    "ordem": 25
+  },
+  {
+    "id": 26,
+    "dimensao_id": 3,
+    "nome": "3.1 Direitos Humanos, Inclusão e Diversidade",
+    "descricao": null,
+    "ordem": 26
+  },
+  {
+    "id": 27,
+    "dimensao_id": 3,
+    "nome": "3.2 Acessibilidade e Atendimento ao Público",
+    "descricao": null,
+    "ordem": 27
+  },
+  {
+    "id": 28,
+    "dimensao_id": 3,
+    "nome": "3.3 Participação Social e Engajamento Comunitário",
+    "descricao": null,
+    "ordem": 28
+  },
+  {
+    "id": 29,
+    "dimensao_id": 3,
+    "nome": "3.4 Impacto Social das Políticas Públicas",
+    "descricao": null,
+    "ordem": 29
+  },
+  {
+    "id": 30,
+    "dimensao_id": 3,
+    "nome": "3.5 Saúde, qualidade de vida e bem estar no trabalho",
+    "descricao": null,
+    "ordem": 30
+  },
+  {
+    "id": 31,
+    "dimensao_id": 3,
+    "nome": "3.6 Indicadores - Social",
+    "descricao": null,
+    "ordem": 31
+  }
+]

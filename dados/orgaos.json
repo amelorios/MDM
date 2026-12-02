@@ -1,0 +1,527 @@
+[
+  {
+    "codigo": 1,
+    "nome": "SECRETARIA DE ESTADO DE SEGURANCA PUBLICA DO DISTRITO FEDERAL",
+    "sigla": "SSP-DF"
+  },
+  {
+    "codigo": 4,
+    "nome": "SECRETARIA DE ESTADO DE DESENVOLVIMENTO URBANO E HABITACAO DO DF",
+    "sigla": "SEDUH"
+  },
+  {
+    "codigo": 7,
+    "nome": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL",
+    "sigla": "SEEC"
+  },
+  {
+    "codigo": 8,
+    "nome": "SECRETARIA DE ESTADO DE AGRICULTURA, ABASTEC. E DESENVOLVIMENTO RURAL",
+    "sigla": "SEAGRI"
+  },
+  {
+    "codigo": 10,
+    "nome": "SECRETARIA DE ESTADO DE TRANSPORTE E MOBILIDADE DO DISTRITO FEDERAL",
+    "sigla": "SEMOB"
+  },
+  {
+    "codigo": 11,
+    "nome": "SERVICO DE LIMPEZA URBANA - SLU",
+    "sigla": "SLU"
+  },
+  {
+    "codigo": 13,
+    "nome": "SECRETARIA DE ESTADO DE OBRAS E INFRAESTRUTURA DO DISTRITO FEDERAL",
+    "sigla": "SEOINF"
+  },
+  {
+    "codigo": 14,
+    "nome": "SECRETARIA DE ESTADO DE CULTURA E ECONOMIA CRIATIVA DO DISTRITO FEDERAL",
+    "sigla": "SECEC"
+  },
+  {
+    "codigo": 19,
+    "nome": "PROCURADORIA GERAL DO DISTRITO FEDERAL",
+    "sigla": "PGDF"
+  },
+  {
+    "codigo": 27,
+    "nome": "AGENCIA REGULADORA DE AGUAS, ENERGIA E SANEAMENTO BASICO DO DF",
+    "sigla": "ADASA"
+  },
+  {
+    "codigo": 28,
+    "nome": "SECRETARIA DE ESTADO DE JUSTICA E CIDADANIA",
+    "sigla": "SEJUS"
+  },
+  {
+    "codigo": 29,
+    "nome": "INSTITUTO DO MEIO AMBIENTE E DOS REC.HIDRICOS DO DF - BSB AMBIENTAL",
+    "sigla": "IBRAM"
+  },
+  {
+    "codigo": 31,
+    "nome": "CONTROLADORIA GERAL DO DISTRITO FEDERAL",
+    "sigla": "CGDF"
+  },
+  {
+    "codigo": 32,
+    "nome": "COMPANHIA DE DESENVOLVIMENTO HABITACIONAL DO DISTRITO FEDERAL",
+    "sigla": "CODHAB"
+  },
+  {
+    "codigo": 33,
+    "nome": "SECRETARIA DE ESTADO DE DESENVOLVIMENTO SOCIAL DO DISTRITO FEDERAL",
+    "sigla": "SEDES"
+  },
+  {
+    "codigo": 37,
+    "nome": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL - IPREV/DF",
+    "sigla": "IPREV"
+  },
+  {
+    "codigo": 38,
+    "nome": "INSTITUTO DE ASSISTENCIA A SAUDE DOS SERVIDORES DO DISTRITO FEDERAL-INAS",
+    "sigla": "INAS"
+  },
+  {
+    "codigo": 40,
+    "nome": "DEFENSORIA PUBLICA DO DISTRITO FEDERAL",
+    "sigla": "DPDF"
+  },
+  {
+    "codigo": 43,
+    "nome": "SECRETARIA DE ESTADO DO MEIO AMBIENTE DO DF",
+    "sigla": "SEMA"
+  },
+  {
+    "codigo": 50,
+    "nome": "CASA CIVIL DO DISTRITO FEDERAL",
+    "sigla": "CACIDF"
+  },
+  {
+    "codigo": 54,
+    "nome": "PROFLORA SA FLORESTAMENTO E REFLORESTAMENTO",
+    "sigla": "PFLORA"
+  },
+  {
+    "codigo": 55,
+    "nome": "SECRETARIA DE ESTADO DO ESPORTE E LAZER DO DISTRITO FEDERAL",
+    "sigla": "SEL DF"
+  },
+  {
+    "codigo": 57,
+    "nome": "INSTITUTO DE DEFESA DO CONSUMIDOR DO DISTRITO FEDERAL-PROCON-DF",
+    "sigla": "PROCON"
+  },
+  {
+    "codigo": 58,
+    "nome": "SECRETARIA DE ESTADO DE COMUNICACAO DO DISTRITO FEDERAL",
+    "sigla": "SECOM"
+  },
+  {
+    "codigo": 59,
+    "nome": "SECRETARIA DE ESTADO DE TURISMO DO DISTRITO FEDERAL",
+    "sigla": "SETUR"
+  },
+  {
+    "codigo": 60,
+    "nome": "VICE-GOVERNADORIA DO DISTRITO FEDERAL",
+    "sigla": "VICE"
+  },
+  {
+    "codigo": 62,
+    "nome": "SECRETARIA DE ESTADO DE PROTECAO DA ORDEM URBANISTICA DO DF - DF LEGAL",
+    "sigla": "DFLEGA"
+  },
+  {
+    "codigo": 63,
+    "nome": "JUNTA COMERCIAL, INDUSTRIAL E SERVICOS DO DF - JUCIS/DF",
+    "sigla": "JUCIS"
+  },
+  {
+    "codigo": 64,
+    "nome": "SECRETARIA DE ESTADO DA MULHER DO DISTRITO FEDERAL",
+    "sigla": "SMDF"
+  },
+  {
+    "codigo": 65,
+    "nome": "SECRETARIA DE ESTADO DE DES ECONOMICO, TRABALHO E RENDA DO DF",
+    "sigla": "SEDET"
+  },
+  {
+    "codigo": 66,
+    "nome": "SECRETARIA DE ESTADO DE CIENCIA, TECNOLOGIA E INOVACAO DO DF",
+    "sigla": "SECTI"
+  },
+  {
+    "codigo": 67,
+    "nome": "SECRETARIA DE ESTADO DE ADMINISTRACAO PENITENCIARIA DO DISTRITO FEDERAL",
+    "sigla": "SEAP"
+  },
+  {
+    "codigo": 69,
+    "nome": "SECRETARIA DE ESTADO DE ATENDIMENTO A COMUNIDADE DO DISTRITO FEDERAL",
+    "sigla": "SEAC"
+  },
+  {
+    "codigo": 70,
+    "nome": "SECRETARIA DE ESTADO DE GOVERNO DO DISTRITO FEDERAL",
+    "sigla": "SEGOV"
+  },
+  {
+    "codigo": 72,
+    "nome": "ADMINISTRACAO REGIONAL DO PLANO PILOTO",
+    "sigla": "RA I"
+  },
+  {
+    "codigo": 73,
+    "nome": "ADMINISTRACAO REGIONAL DO GAMA",
+    "sigla": "RA II"
+  },
+  {
+    "codigo": 74,
+    "nome": "ADMINISTRACAO REGIONAL DE TAGUATINGA",
+    "sigla": "RA III"
+  },
+  {
+    "codigo": 75,
+    "nome": "ADMINISTRACAO REGIONAL DE BRAZLANDIA",
+    "sigla": "RA IV"
+  },
+  {
+    "codigo": 76,
+    "nome": "ADMINISTRACAO REGIONAL DE SOBRADINHO",
+    "sigla": "RA V"
+  },
+  {
+    "codigo": 77,
+    "nome": "ADMINISTRACAO REGIONAL DE PLANALTINA",
+    "sigla": "RA VI"
+  },
+  {
+    "codigo": 78,
+    "nome": "ADMINISTRACAO REGIONAL DO PARANOA",
+    "sigla": "RA VII"
+  },
+  {
+    "codigo": 79,
+    "nome": "ADMINISTRACAO REGIONAL DO NUCLEO BANDEIRANTE",
+    "sigla": "RAVIII"
+  },
+  {
+    "codigo": 80,
+    "nome": "ADMINISTRACAO REGIONAL DE CEILANDIA",
+    "sigla": "RA IX"
+  },
+  {
+    "codigo": 81,
+    "nome": "ADMINISTRACAO REGIONAL DO GUARA",
+    "sigla": "RA X"
+  },
+  {
+    "codigo": 82,
+    "nome": "ADMINISTRACAO REGIONAL DO CRUZEIRO",
+    "sigla": "RA XI"
+  },
+  {
+    "codigo": 83,
+    "nome": "ADMINISTRACAO REGIONAL DE SAMAMBAIA",
+    "sigla": "RA XII"
+  },
+  {
+    "codigo": 84,
+    "nome": "ADMINISTRACAO REGIONAL DE SANTA MARIA",
+    "sigla": "RAXIII"
+  },
+  {
+    "codigo": 85,
+    "nome": "ADMINISTRACAO REGIONAL DE SAO SEBASTIAO",
+    "sigla": "RA XIV"
+  },
+  {
+    "codigo": 86,
+    "nome": "ADMINISTRACAO REGIONAL DO RECANTO DAS EMAS",
+    "sigla": "RA XV"
+  },
+  {
+    "codigo": 87,
+    "nome": "ADMINISTRACAO REGIONAL DO LAGO SUL",
+    "sigla": "RA XVI"
+  },
+  {
+    "codigo": 88,
+    "nome": "ADMINISTRACAO REGIONAL DO RIACHO FUNDO I",
+    "sigla": "RAXVII"
+  },
+  {
+    "codigo": 89,
+    "nome": "ADMINISTRACAO REGIONAL DO LAGO NORTE",
+    "sigla": "RXVIII"
+  },
+  {
+    "codigo": 90,
+    "nome": "ADMINISTRACAO REGIONAL DA CANDANGOLANDIA",
+    "sigla": "RA XIX"
+  },
+  {
+    "codigo": 91,
+    "nome": "ADMINISTRACAO REGIONAL DE AGUAS CLARAS",
+    "sigla": "RA XX"
+  },
+  {
+    "codigo": 92,
+    "nome": "ADMINISTRACAO REGIONAL DO RIACHO FUNDO II",
+    "sigla": "RAXXI"
+  },
+  {
+    "codigo": 93,
+    "nome": "ADMINISTRACAO REGIONAL DO SUDOESTE/OCTOGONAL",
+    "sigla": "RAXXII"
+  },
+  {
+    "codigo": 94,
+    "nome": "ADMINISTRACAO REGIONAL DO VARJAO",
+    "sigla": "RXXIII"
+  },
+  {
+    "codigo": 95,
+    "nome": "ADMINISTRACAO REGIONAL DO PARK WAY",
+    "sigla": "RAXXIV"
+  },
+  {
+    "codigo": 96,
+    "nome": "ADMINISTRACAO REGIONAL DO SETOR COMPL. DE INDUSTRIA E ABASTECIMENTO",
+    "sigla": "RA XXV"
+  },
+  {
+    "codigo": 97,
+    "nome": "ADMINISTRACAO REGIONAL DE SOBRADINHO II",
+    "sigla": "RAXXVI"
+  },
+  {
+    "codigo": 98,
+    "nome": "ADMINISTRACAO REGIONAL DO JARDIM BOTANICO",
+    "sigla": "RXXVII"
+  },
+  {
+    "codigo": 99,
+    "nome": "ADMINISTRACAO REGIONAL DO ITAPOA",
+    "sigla": "XXVIII"
+  },
+  {
+    "codigo": 101,
+    "nome": "ADMINISTRACAO REGIONAL DO SETOR DE INDUSTRIA E ABASTECIMENTO",
+    "sigla": "RAXXIX"
+  },
+  {
+    "codigo": 102,
+    "nome": "ADMINISTRACAO REGIONAL DE VICENTE PIRES",
+    "sigla": "RA XXX"
+  },
+  {
+    "codigo": 103,
+    "nome": "ADMINISTRACAO REGIONAL DA FERCAL",
+    "sigla": "RAXXXI"
+  },
+  {
+    "codigo": 104,
+    "nome": "ADMINISTRACAO REGIONAL DE ARNIQUEIRA",
+    "sigla": "XXXII"
+  },
+  {
+    "codigo": 105,
+    "nome": "ADMINISTRACAO REGIONAL DO SOL NASCENTE/POR DO SOL",
+    "sigla": "XXXIII"
+  },
+  {
+    "codigo": 106,
+    "nome": "ADMINISTRACAO REGIONAL DE ARAPOANGA",
+    "sigla": "XXXIV"
+  },
+  {
+    "codigo": 107,
+    "nome": "ADMINISTRACAO REGIONAL DE AGUA QUENTE",
+    "sigla": "XXXV"
+  },
+  {
+    "codigo": 112,
+    "nome": "FUNDO DE APRIMORAMENTO DO CONTROLE INTERNO DO DISTRITO FEDERAL",
+    "sigla": "PRO-CI"
+  },
+  {
+    "codigo": 113,
+    "nome": "FUNDO DA RECEITA TRIBUTARIA DO DISTRITO FEDERAL",
+    "sigla": "PRO-RE"
+  },
+  {
+    "codigo": 114,
+    "nome": "FUNDO DE MODER, MANUT E REAPARELH DOS ORGAOS DE AUD ATIV URB E FISC URB",
+    "sigla": "FUNDAF"
+  },
+  {
+    "codigo": 115,
+    "nome": "DEPARTAMENTO DE ADMINISTRACAO GERAL DA POLICIA CIVIL DO DISTRITO FEDERAL",
+    "sigla": "PCDF"
+  },
+  {
+    "codigo": 116,
+    "nome": "DEPARTAMENTO DE GESTAO DE PESSOAL DA POLICIA MILITAR DO DISTRITO FEDERAL",
+    "sigla": "PMDF"
+  },
+  {
+    "codigo": 120,
+    "nome": "SOCIEDADE DE ABASTECIMENTO DE BRASILIA - SAB",
+    "sigla": "SAB"
+  },
+  {
+    "codigo": 122,
+    "nome": "EMPRESA DE ASSISTENCIA TECNICA E EXTENSAO RURAL - EMATER",
+    "sigla": "EMATER"
+  },
+  {
+    "codigo": 146,
+    "nome": "FUNDO DE MELHORIA DA GESTAO PUBLICA - PRO-GESTAO",
+    "sigla": "FMGP"
+  },
+  {
+    "codigo": 148,
+    "nome": "SECRETARIA DE ESTADO DE ECONOMIA DO DISTRITO FEDERAL/ TCB",
+    "sigla": "SEFTCB"
+  },
+  {
+    "codigo": 170,
+    "nome": "FUNDACAO JARDIM ZOOLOGICO DE BRASILIA",
+    "sigla": "FJZB"
+  },
+  {
+    "codigo": 175,
+    "nome": "JARDIM BOTANICO DE BRASILIA",
+    "sigla": "JBB"
+  },
+  {
+    "codigo": 182,
+    "nome": "FUNDACAO DE AMPARO AO TRABALHADOR PRESO - FUNAP",
+    "sigla": "FUNAP"
+  },
+  {
+    "codigo": 190,
+    "nome": "FUNDACAO DE APOIO A PESQUISA - FAP",
+    "sigla": "FAP"
+  },
+  {
+    "codigo": 210,
+    "nome": "FUNDO DE APOIO AO ESPORTE - FAE",
+    "sigla": "FAE"
+  },
+  {
+    "codigo": 212,
+    "nome": "CORPO DE BOMBEIROS MILITAR DO DISTRITO FEDERAL",
+    "sigla": "CBMDF"
+  },
+  {
+    "codigo": 220,
+    "nome": "SOCIEDADE DE TRANSPORTES COLETIVOS DE BRASILIA LTDA.",
+    "sigla": "TCB"
+  },
+  {
+    "codigo": 230,
+    "nome": "DEPARTAMENTO DE TRANSITO - DETRAN",
+    "sigla": "DETRAN"
+  },
+  {
+    "codigo": 231,
+    "nome": "DETRAN - BANCA EXAMINADORA",
+    "sigla": "BANCA"
+  },
+  {
+    "codigo": 232,
+    "nome": "DETRAN - JETON",
+    "sigla": "JETON"
+  },
+  {
+    "codigo": 320,
+    "nome": "COMPANHIA DE PLANEJAMENTO DO DISTRITO FEDERAL - CODEPLAN",
+    "sigla": "CODEPL"
+  },
+  {
+    "codigo": 321,
+    "nome": "INSTITUTO DE PESQUISA E ESTATISTICA DO DISTRITO FEDERAL",
+    "sigla": "IPEDF"
+  },
+  {
+    "codigo": 322,
+    "nome": "INSTITUTO DE PESQUISA E ESTATISTICA DO DISTRITO FEDERAL (ESTATUTARIO)",
+    "sigla": "IPEDF"
+  },
+  {
+    "codigo": 551,
+    "nome": "FUNDACAO HEMOCENTRO DE BRASILIA - FHB",
+    "sigla": "FHB"
+  },
+  {
+    "codigo": 552,
+    "nome": "SECRETARIA DE ESTADO DE SAUDE",
+    "sigla": "SES"
+  },
+  {
+    "codigo": 555,
+    "nome": "FUNDACAO DE ENSINO E PESQUISA EM CIENCIAS DA SAUDE - FEPECS",
+    "sigla": "FEPECS"
+  },
+  {
+    "codigo": 640,
+    "nome": "INSTITUTO DE GESTAO ESTRATEGICA DE SAUDE DO DISTRITO FEDERAL",
+    "sigla": "IGESDF"
+  },
+  {
+    "codigo": 652,
+    "nome": "SECRETARIA DE ESTADO DE EDUCACAO DO DISTRITO FEDERAL",
+    "sigla": "SEE"
+  },
+  {
+    "codigo": 654,
+    "nome": "UNIVERSIDADE DO DISTRITO FEDERAL PROFESSOR JORGE AMAURY MAIA NUNES",
+    "sigla": "UNDF"
+  },
+  {
+    "codigo": 730,
+    "nome": "ARQUIVO PUBLICO DO DISTRITO FEDERAL",
+    "sigla": "ARQPDF"
+  },
+  {
+    "codigo": 802,
+    "nome": "SECRETARIA DE ESTADO DE EDUCACAO - TEMPORARIO",
+    "sigla": "SEE"
+  },
+  {
+    "codigo": 840,
+    "nome": "COMPANHIA URBANIZADORA DA NOVA CAPITAL DO BRASIL - NOVACAP",
+    "sigla": "NOVACA"
+  },
+  {
+    "codigo": 870,
+    "nome": "COMPANHIA DO METROPOLITANO DO DISTRITO FEDERAL - METRO-DF",
+    "sigla": "METRO"
+  },
+  {
+    "codigo": 930,
+    "nome": "DEPARTAMENTO DE ESTRADAS DE RODAGEM - DER",
+    "sigla": "DER"
+  },
+  {
+    "codigo": 990,
+    "nome": "INSTITUTO DE PREVIDENCIA DOS SERVIDORES DO DISTRITO FEDERAL",
+    "sigla": "IPREV"
+  },
+  {
+    "codigo": 992,
+    "nome": "FUNDO CAPITALIZADO DOS SERVIDORES DO DISTRITO FEDERAL",
+    "sigla": "CAPITA"
+  },
+  {
+    "codigo": 999,
+    "nome": "GOVERNO DO DISTRITO FEDERAL",
+    "sigla": "GDF"
+  }
+]

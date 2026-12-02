@@ -1,0 +1,902 @@
+[
+  {
+    "id": 1,
+    "codigo": "1.1.1",
+    "criterio_id": 1,
+    "dimensao_id": 1,
+    "nome": "1.1.1 Funcionamento do Comitê Interno de Governança - CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 1
+  },
+  {
+    "id": 2,
+    "codigo": "1.1.2",
+    "criterio_id": 1,
+    "dimensao_id": 1,
+    "nome": "1.1.2 Abordagem de Pautas de Governança Pública nas reuniões do CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 2
+  },
+  {
+    "id": 3,
+    "codigo": "1.1.3",
+    "criterio_id": 1,
+    "dimensao_id": 1,
+    "nome": "1.1.3 Desenvolvimento das lideranças (membros do CIG).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 3
+  },
+  {
+    "id": 4,
+    "codigo": "1.1.4",
+    "criterio_id": 1,
+    "dimensao_id": 1,
+    "nome": "1.1.4 Fluxos de proposição de pautas para as reuniões do CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 4
+  },
+  {
+    "id": 5,
+    "codigo": "1.2.1",
+    "criterio_id": 2,
+    "dimensao_id": 1,
+    "nome": "1.2.1 Institucionalização de área / agente de Governança.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 5
+  },
+  {
+    "id": 6,
+    "codigo": "1.2.2",
+    "criterio_id": 2,
+    "dimensao_id": 1,
+    "nome": "1.2.2 Acompanhamento das práticas de Governança Pública pela área / agente de Governança.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 6
+  },
+  {
+    "id": 7,
+    "codigo": "1.2.3",
+    "criterio_id": 2,
+    "dimensao_id": 1,
+    "nome": "1.2.3 Fluxos de reportes de informações da área /agente de Governança.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 7
+  },
+  {
+    "id": 8,
+    "codigo": "1.3.1",
+    "criterio_id": 3,
+    "dimensao_id": 1,
+    "nome": "1.3.1 Aprovação e acompanhamento de Planejamento Estratégico Institucional (PEI).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 8
+  },
+  {
+    "id": 9,
+    "codigo": "1.3.2",
+    "criterio_id": 3,
+    "dimensao_id": 1,
+    "nome": "1.3.2 Aprovação e acompanhamento de Projetos e Ações do órgão no PE-DF 2019 - 2060.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 9
+  },
+  {
+    "id": 10,
+    "codigo": "1.3.3",
+    "criterio_id": 3,
+    "dimensao_id": 1,
+    "nome": "1.3.3 Fluxos de reportes de monitoramento do planejamento estratégico.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 10
+  },
+  {
+    "id": 11,
+    "codigo": "1.3.4",
+    "criterio_id": 3,
+    "dimensao_id": 1,
+    "nome": "1.3.4 Planejamento das práticas de Governança Pública no PEI.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 11
+  },
+  {
+    "id": 12,
+    "codigo": "1.4.1",
+    "criterio_id": 4,
+    "dimensao_id": 1,
+    "nome": "1.4.1 Implementação do Gerenciamento de Processos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 12
+  },
+  {
+    "id": 13,
+    "codigo": "1.5.1",
+    "criterio_id": 5,
+    "dimensao_id": 1,
+    "nome": "1.5.1 Fluxos de reportes de informações produzidas pela área / responsável pelo Controle Interno (segunda linha).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 13
+  },
+  {
+    "id": 14,
+    "codigo": "1.6.1",
+    "criterio_id": 6,
+    "dimensao_id": 1,
+    "nome": "1.6.1 Implementação da Gestão de Riscos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 14
+  },
+  {
+    "id": 15,
+    "codigo": "1.6.2",
+    "criterio_id": 6,
+    "dimensao_id": 1,
+    "nome": "1.6.2 Gestão de Riscos das práticas de Governança Pública.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 15
+  },
+  {
+    "id": 16,
+    "codigo": "1.6.3",
+    "criterio_id": 6,
+    "dimensao_id": 1,
+    "nome": "1.6.3 Fluxos de reportes das informações sobre a Gestão de Riscos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 16
+  },
+  {
+    "id": 17,
+    "codigo": "1.7.1",
+    "criterio_id": 7,
+    "dimensao_id": 1,
+    "nome": "1.7.1 Implementação e desenvolvimento do Programa de Integridade do órgão.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 17
+  },
+  {
+    "id": 18,
+    "codigo": "1.7.2",
+    "criterio_id": 7,
+    "dimensao_id": 1,
+    "nome": "1.7.2 Promoção da ética e cidadania.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 18
+  },
+  {
+    "id": 19,
+    "codigo": "1.7.3",
+    "criterio_id": 7,
+    "dimensao_id": 1,
+    "nome": "1.7.3 Fluxos de reportes das informações sobre o Programa de Integridade ao CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 19
+  },
+  {
+    "id": 20,
+    "codigo": "1.8.1",
+    "criterio_id": 8,
+    "dimensao_id": 1,
+    "nome": "1.8.1 Coordenação de fluxo de informações ao CIG para definição de diretrizes sobre o relacionamento entre o órgão e a inciativa privada considerando o Programa de Integridade Privada.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 20
+  },
+  {
+    "id": 21,
+    "codigo": "1.9.1",
+    "criterio_id": 9,
+    "dimensao_id": 1,
+    "nome": "1.9.1 Atuação da Autoridade de Monitoramento da Lei de Acesso à Informação (LAI) no fluxo de informações para diretrizes do CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 21
+  },
+  {
+    "id": 22,
+    "codigo": "1.9.2",
+    "criterio_id": 9,
+    "dimensao_id": 1,
+    "nome": "1.9.2 Publicação da agenda do Dirigente Máximo no site do órgão.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 22
+  },
+  {
+    "id": 23,
+    "codigo": "1.9.3",
+    "criterio_id": 9,
+    "dimensao_id": 1,
+    "nome": "1.9.3 Publicação das informações sobre as Práticas de Governança* em transparência ativa.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 23
+  },
+  {
+    "id": 24,
+    "codigo": "1.10.1",
+    "criterio_id": 10,
+    "dimensao_id": 1,
+    "nome": "1.10.1 Reportes das informações estratégicas de Ouvidoria para o CIG para diretrizes do CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 24
+  },
+  {
+    "id": 25,
+    "codigo": "1.11.1",
+    "criterio_id": 11,
+    "dimensao_id": 1,
+    "nome": "1.11.1 Reportes das informações estratégicas de Correição para diretrizes do CIG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 25
+  },
+  {
+    "id": 26,
+    "codigo": "1.12.1",
+    "criterio_id": 12,
+    "dimensao_id": 1,
+    "nome": "1.12.1 Elaboração e atualização do Regimento Interno.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 26
+  },
+  {
+    "id": 27,
+    "codigo": "1.12.2",
+    "criterio_id": 12,
+    "dimensao_id": 1,
+    "nome": "1.12.2 Promoção de discussão estratégica, no âmbito do CIG, sobre normas, seu impactos e interpretações.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 27
+  },
+  {
+    "id": 28,
+    "codigo": "1.13.1",
+    "criterio_id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13.1 Implementação de Política de Capacitação e Desenvolvimento dos servidores.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 28
+  },
+  {
+    "id": 29,
+    "codigo": "1.13.2",
+    "criterio_id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13.2 Dimensionamento da Força de Trabalho.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 29
+  },
+  {
+    "id": 30,
+    "codigo": "1.13.3",
+    "criterio_id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13.3 Implementação da Gestão por Competências.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 30
+  },
+  {
+    "id": 31,
+    "codigo": "1.13.4",
+    "criterio_id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13.4 Implementação do Programa de Qualidade de Vida no Trabalho.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 31
+  },
+  {
+    "id": 32,
+    "codigo": "1.13.5",
+    "criterio_id": 13,
+    "dimensao_id": 1,
+    "nome": "1.13.5 Implementação da Gestão do Conhecimento.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 32
+  },
+  {
+    "id": 33,
+    "codigo": "1.14.1",
+    "criterio_id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14.1 Política de Governança de Dados.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 33
+  },
+  {
+    "id": 34,
+    "codigo": "1.14.2",
+    "criterio_id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14.2 Fluxos de reportes das informações estratégicas de Governança de Dados.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 34
+  },
+  {
+    "id": 35,
+    "codigo": "1.14.3",
+    "criterio_id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14.3 Política de proteção e privacidade de dados pessoais e pessoais sensíveis, em atendimento à LGPD, com reporte ao CIG para diretrizes estratégicas.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 35
+  },
+  {
+    "id": 36,
+    "codigo": "1.14.4",
+    "criterio_id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14.4 Promoção da integração entre sistemas internos e externos, bem como da interoperabilidade entre plataformas tecnológicas.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 36
+  },
+  {
+    "id": 37,
+    "codigo": "1.14.5",
+    "criterio_id": 14,
+    "dimensao_id": 1,
+    "nome": "1.14.5 Implementação da Política de Segurança da Informação.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 37
+  },
+  {
+    "id": 38,
+    "codigo": "1.15.1",
+    "criterio_id": 15,
+    "dimensao_id": 1,
+    "nome": "1.15.1 Coordenação de fluxo de informações ao CIG para definição diretrizes sobre contratações.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 38
+  },
+  {
+    "id": 39,
+    "codigo": "1.15.2",
+    "criterio_id": 15,
+    "dimensao_id": 1,
+    "nome": "1.15.2 Sustentabilidade nas contratações",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 39
+  },
+  {
+    "id": 40,
+    "codigo": "1.16.1",
+    "criterio_id": 16,
+    "dimensao_id": 1,
+    "nome": "1.16.1 Coordenação de fluxo de informações ao CIG para definição de diretrizes sobre Serviços.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 40
+  },
+  {
+    "id": 41,
+    "codigo": "1.17.1",
+    "criterio_id": 17,
+    "dimensao_id": 1,
+    "nome": "1.17.1 Inclusão da temática de Inovação na Estratégia do órgão.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 41
+  },
+  {
+    "id": 42,
+    "codigo": "1.17.2",
+    "criterio_id": 17,
+    "dimensao_id": 1,
+    "nome": "1.17.2 Integração da Inovação aos processos de trabalho.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 42
+  },
+  {
+    "id": 43,
+    "codigo": "1.17.3",
+    "criterio_id": 17,
+    "dimensao_id": 1,
+    "nome": "1.17.3 Coordenação de fluxo de informações ao CIG relacionados à Inovação nas Políticas Públicas para definição de diretrizes.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 43
+  },
+  {
+    "id": 44,
+    "codigo": "1.18.1",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.1 Percentual de reuniões do CIG realizadas conforme cronograma previsto (Nº de reuniões realizadas ÷ Nº de reuniões previstas) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 44
+  },
+  {
+    "id": 45,
+    "codigo": "1.18.2",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.2 Percentual de processos críticos mapeados e revisados no último ano (Nº de processos mapeados e revisados ÷ Nº total de processos existentes) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 45
+  },
+  {
+    "id": 46,
+    "codigo": "1.18.3",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.3 Índice de execução do Plano Estratégico Institucional (Nº de ações concluídas ÷ Nº total de ações previstas) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 46
+  },
+  {
+    "id": 47,
+    "codigo": "1.18.4",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.4 Percentual de riscos identificados com plano de tratamento implantado (Nº de riscos com plano de tratamento ÷ Nº total de riscos identificados) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 47
+  },
+  {
+    "id": 48,
+    "codigo": "1.18.5",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.5 Percentual de riscos de integridade identificados com plano de tratamento implantado (Nº de riscos de integridade com plano de tratamento ÷ Nº total de riscos de integridade identificados) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 48
+  },
+  {
+    "id": 49,
+    "codigo": "1.18.6",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.6 Percentual de atendimento a prazos e recomendações de órgãos de controle (Nº de recomendações atendidas dentro do prazo ÷ Nº total de recomendações recebidas) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 49
+  },
+  {
+    "id": 50,
+    "codigo": "1.18.7",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.7 Percentual de procedimentos apuratórios, investigativos e disciplinares concluidos pela Correição (Nº de procedimentos concluídos dentro do prazo ÷ Nº total de denúncias recebidas) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 50
+  },
+  {
+    "id": 51,
+    "codigo": "1.18.8",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.8 Índice de Transparência Ativa e Passiva (LAI) (Pontuação obtida na avaliação de transparência da CGDF ÷ Pontuação máxima possível) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 51
+  },
+  {
+    "id": 52,
+    "codigo": "1.18.9",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.9 Índice geral de satisfação com o serviço de ouvidoria (resultado da combinação entre recomendação, atendimento e sistema - dado obtido no Painel de Ouvidoria do GDF).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 52
+  },
+  {
+    "id": 53,
+    "codigo": "1.18.10",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.10 Índice de execução do Plano Anual de Capacitação (Nº de capacitações concluídas ÷ Nº total de capacitações previstas) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 53
+  },
+  {
+    "id": 54,
+    "codigo": "1.18.11",
+    "criterio_id": 18,
+    "dimensao_id": 1,
+    "nome": "1.18.11 Percentual de contratações previstas no plano anual que foram efetivamente executadas (Nº de contratações executadas ÷ Nº total de contratações previstas no PAC) × 100",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 54
+  },
+  {
+    "id": 55,
+    "codigo": "2.1.1",
+    "criterio_id": 19,
+    "dimensao_id": 2,
+    "nome": "2.1.1 Estrutura e práticas de governança ambiental.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 55
+  },
+  {
+    "id": 56,
+    "codigo": "2.1.2",
+    "criterio_id": 19,
+    "dimensao_id": 2,
+    "nome": "2.1.2 Integração dos Objetivos de Desenvolvimento Sustentáveis (ODS) no planejamento estratégico quanto à dimensão ambiental do ASG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 56
+  },
+  {
+    "id": 57,
+    "codigo": "2.1.3",
+    "criterio_id": 19,
+    "dimensao_id": 2,
+    "nome": "2.1.3 Fluxos de reportes sobre a efetividade das ações de sustentabilidade ambiental.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 57
+  },
+  {
+    "id": 58,
+    "codigo": "2.2.1",
+    "criterio_id": 20,
+    "dimensao_id": 2,
+    "nome": "2.2.1 Desenvolvimento e implementação do Plano de Logística Sustentável (PLS).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 58
+  },
+  {
+    "id": 59,
+    "codigo": "2.2.2",
+    "criterio_id": 20,
+    "dimensao_id": 2,
+    "nome": "2.2.2 Programas e ações de gestão de resíduos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 59
+  },
+  {
+    "id": 60,
+    "codigo": "2.2.3",
+    "criterio_id": 20,
+    "dimensao_id": 2,
+    "nome": "2.2.3 Campanhas e capacitações sobre a gestão de resíduos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 60
+  },
+  {
+    "id": 61,
+    "codigo": "2.3.1",
+    "criterio_id": 21,
+    "dimensao_id": 2,
+    "nome": "2.3.1 Uso racional de energia elétrica.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 61
+  },
+  {
+    "id": 62,
+    "codigo": "2.3.2",
+    "criterio_id": 21,
+    "dimensao_id": 2,
+    "nome": "2.3.2 Programas e ações de redução do consumo de água.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 62
+  },
+  {
+    "id": 63,
+    "codigo": "2.3.3",
+    "criterio_id": 21,
+    "dimensao_id": 2,
+    "nome": "2.3.3 Programas e ações de redução de consumo de materiais e insumos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 63
+  },
+  {
+    "id": 64,
+    "codigo": "2.3.4",
+    "criterio_id": 21,
+    "dimensao_id": 2,
+    "nome": "2.3.4 Campanhas e capacitações sobre a diminuição das necessidades de consumo.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 64
+  },
+  {
+    "id": 65,
+    "codigo": "2.4.1",
+    "criterio_id": 22,
+    "dimensao_id": 2,
+    "nome": "2.4.1 Programas e ações de adequação de infraestrutura e saneamento que promovam a sustentabilidade ambiental.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 65
+  },
+  {
+    "id": 66,
+    "codigo": "2.5.1",
+    "criterio_id": 23,
+    "dimensao_id": 2,
+    "nome": "2.5.1 Aplicação de critérios, iniciativas e ações de sustentabilidade ambiental nas políticas públicas.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 66
+  },
+  {
+    "id": 67,
+    "codigo": "2.5.2",
+    "criterio_id": 23,
+    "dimensao_id": 2,
+    "nome": "2.5.2 Fluxos de reportes sobre a efetividade das ações de sustentabilidade ambiental das políticas públicas.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 67
+  },
+  {
+    "id": 68,
+    "codigo": "2.5.3",
+    "criterio_id": 23,
+    "dimensao_id": 2,
+    "nome": "2.5.3 Divulgação transparente dos resultados ambientais obtidos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 68
+  },
+  {
+    "id": 69,
+    "codigo": "2.6.1",
+    "criterio_id": 24,
+    "dimensao_id": 2,
+    "nome": "2.6.1 Adesão a Modelos / Instrumentos de Medição e/ou Monitoramento de Sustentabilidade Ambiental.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 69
+  },
+  {
+    "id": 70,
+    "codigo": "2.7.1",
+    "criterio_id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7.1 Percentual de servidores(as) capacitados(as) em gestão de resíduos (Nº de servidores capacitados no tema ÷ Nº total de servidores) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 70
+  },
+  {
+    "id": 71,
+    "codigo": "2.7.2",
+    "criterio_id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7.2 Percentual de servidores(as) capacitados(as) em redução de consumo (Nº de servidores capacitados no tema ÷ Nº total de servidores) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 71
+  },
+  {
+    "id": 72,
+    "codigo": "2.7.3",
+    "criterio_id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7.3 Índice de redução de consumo energético ((Consumo atual de energia - consumo original) / consumo original) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 72
+  },
+  {
+    "id": 73,
+    "codigo": "2.7.4",
+    "criterio_id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7.4 Índice de redução de consumo de água ((Consumo atual de água - consumo original) / consumo original) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 73
+  },
+  {
+    "id": 74,
+    "codigo": "2.7.5",
+    "criterio_id": 25,
+    "dimensao_id": 2,
+    "nome": "2.7.5 Percentual de ações do PEI que geram impactos ambientais executadas (Nº de ações no PEI que geram impactos ambientais ÷ Nº total de ações previstas) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 74
+  },
+  {
+    "id": 75,
+    "codigo": "3.1.1",
+    "criterio_id": 26,
+    "dimensao_id": 3,
+    "nome": "3.1.1 Programas e ações para promoção da igualdade de oportunidades (gênero, raça, PCDs, grupos vulneráveis).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 75
+  },
+  {
+    "id": 76,
+    "codigo": "3.1.2",
+    "criterio_id": 26,
+    "dimensao_id": 3,
+    "nome": "3.1.2 Avaliação e fluxos de reportes sobra a efetividade das ações de inclusão.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 76
+  },
+  {
+    "id": 77,
+    "codigo": "3.1.3",
+    "criterio_id": 26,
+    "dimensao_id": 3,
+    "nome": "3.1.3 Direitos Humanos e Relações de Trabalho. Ações e procedimentos de prevenção e combate a assédio moral, assédio sexual e discriminação.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 77
+  },
+  {
+    "id": 78,
+    "codigo": "3.2.1",
+    "criterio_id": 27,
+    "dimensao_id": 3,
+    "nome": "3.2.1 Programas e ações de acessibilidade para o público interno.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 78
+  },
+  {
+    "id": 79,
+    "codigo": "3.2.2",
+    "criterio_id": 27,
+    "dimensao_id": 3,
+    "nome": "3.2.2 Acessibilidade e qualidade no atendimento aos usuários.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 79
+  },
+  {
+    "id": 80,
+    "codigo": "3.3.1",
+    "criterio_id": 28,
+    "dimensao_id": 3,
+    "nome": "3.3.1 Ações de fortalecimento do controle social (ações de participação e escuta social, ouvidoria, conselhos, audiências, consultas públicas, entre outros).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 80
+  },
+  {
+    "id": 81,
+    "codigo": "3.3.2",
+    "criterio_id": 28,
+    "dimensao_id": 3,
+    "nome": "3.3.2 Fluxos de reportes sobre os dados da participação social para as decisões institucionais.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 81
+  },
+  {
+    "id": 82,
+    "codigo": "3.4.1",
+    "criterio_id": 29,
+    "dimensao_id": 3,
+    "nome": "3.4.1 Integração dos Objetivos de Desenvolvimento Sustentáveis (ODS) no planejamento estratégico quanto à dimensão social do ASG.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 82
+  },
+  {
+    "id": 83,
+    "codigo": "3.4.2",
+    "criterio_id": 29,
+    "dimensao_id": 3,
+    "nome": "3.4.2 Divulgação transparente dos resultados sociais obtidos.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 83
+  },
+  {
+    "id": 84,
+    "codigo": "3.5.1",
+    "criterio_id": 30,
+    "dimensao_id": 3,
+    "nome": "3.5.1 Ações e programas voltados a atividades físicas, lazer, alimentação saudável, educação financeira e campanhas temáticas (incluindo saúde da mulher e saúde mental).",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 84
+  },
+  {
+    "id": 85,
+    "codigo": "3.5.2",
+    "criterio_id": 30,
+    "dimensao_id": 3,
+    "nome": "3.5.2 Procedimentos para gestão e mitigação de riscos psicossociais.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 85
+  },
+  {
+    "id": 86,
+    "codigo": "3.5.3",
+    "criterio_id": 30,
+    "dimensao_id": 3,
+    "nome": "3.5.3 Monitoramento de afastamentos por causas relacionadas à saúde mental e ocupacional.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 86
+  },
+  {
+    "id": 87,
+    "codigo": "3.6.1",
+    "criterio_id": 31,
+    "dimensao_id": 3,
+    "nome": "3.6.1 Percentual de servidores(as) capacitados(as) em diversidade e inclusão (Nº de servidores capacitados no tema ÷ Nº total de servidores) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 87
+  },
+  {
+    "id": 88,
+    "codigo": "3.6.2",
+    "criterio_id": 31,
+    "dimensao_id": 3,
+    "nome": "3.6.2 Índice de satisfação dos usuários quanto à acessibilidade e qualidade no atendimento (Pontuação obtida na avaliação de satisfação ÷ Pontuação máxima possível) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 88
+  },
+  {
+    "id": 89,
+    "codigo": "3.6.3",
+    "criterio_id": 31,
+    "dimensao_id": 3,
+    "nome": "3.6.3 Percentual de ações do PEI que geram impactos sociais executadas (Nº de ações no PEI que geram impactos sociais ÷ Nº total de ações previstas) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 89
+  },
+  {
+    "id": 90,
+    "codigo": "3.6.4",
+    "criterio_id": 31,
+    "dimensao_id": 3,
+    "nome": "3.6.4 Índice de afastamentos por causas relacionadas à saúde mental e ocupacional (Nº de afastamentos por causas relacionadas à saúde mental e ocupacional ÷ Nº total de afastamentos) × 100.",
+    "descricao": null,
+    "nivel_descricoes": null,
+    "ordem": 90
+  }
+]

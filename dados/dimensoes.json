@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nome": "1. GOVERNANÇA",
+    "descricao": null,
+    "ordem": 1
+  },
+  {
+    "id": 2,
+    "nome": "2. AMBIENTAL",
+    "descricao": null,
+    "ordem": 2
+  },
+  {
+    "id": 3,
+    "nome": "3. SOCIAL",
+    "descricao": null,
+    "ordem": 3
+  }
+]

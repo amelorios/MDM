@@ -1,0 +1,11 @@
+# Arquivos que NÃO são enviados ao Google Cloud no deploy
+.gcloudignore
+.git
+.gitignore
+__pycache__/
+.pytest_cache/
+tests/
+*.xlsx
+dados/avaliacoes.json
+dados/resultados.json
+dados/respondentes_pendentes.json

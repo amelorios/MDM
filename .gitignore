@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.xlsx
+# Dados gravados pelo sistema (não versionar respostas)
+dados/avaliacoes.json
+dados/resultados.json
+dados/respondentes_pendentes.json
