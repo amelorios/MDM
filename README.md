@@ -7,7 +7,7 @@ arquivos JSON na pasta `dados/`.
 ## Estrutura
 
 ```
-mdm_python/
+MDM/
 ├── dados/                      tabelas em JSON
 │   ├── dimensoes.json          3 dimensões (Governança, Ambiental, Social)
 │   ├── criterios.json          31 critérios
