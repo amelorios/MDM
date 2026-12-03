@@ -19,7 +19,7 @@ from .calculo import NIVEIS_MATURIDADE, obter_cor_diagnostico
 from .graficos import grafico_barras, grafico_linha
 from .respondente import validar_respondente
 from .resultado import calcular_resultado_do_usuario, finalizar_avaliacao
-from .usuario import usuario_atual
+from .usuario import email_logado, link_sair, login_google_ativo, usuario_atual
 
 paginas = Blueprint("paginas", __name__)
 
@@ -57,7 +57,8 @@ def filtro_cor(diagnostico):
 def dados_para_todas_as_telas():
     cores_nivel = {0: "#94a3b8", 1: "#ef4444", 2: "#f97316", 3: "#f59e0b", 4: "#3b82f6", 5: "#10b981"}
     return {"NIVEIS": NIVEIS_MATURIDADE, "COR_NIVEL": cores_nivel,
-            "NOME_NIVEL": {n["nivel"]: n["descricao"] for n in NIVEIS_MATURIDADE}}
+            "NOME_NIVEL": {n["nivel"]: n["descricao"] for n in NIVEIS_MATURIDADE},
+            "login_google": login_google_ativo(), "email_logado": email_logado(), "link_sair": link_sair()}
 
 
 @paginas.app_errorhandler(404)
@@ -117,6 +118,8 @@ def respondente():
             return redirect(url_for("paginas.questionario"))
     else:
         dados = {campo: salvo.get(campo) or "" for campo in CAMPOS_RESPONDENTE}
+        if not dados["email"] and email_logado():
+            dados["email"] = email_logado()  # já vem preenchido com o e-mail do login Google
 
     return render_template(
         "respondente.html",

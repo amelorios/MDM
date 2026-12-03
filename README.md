@@ -17,9 +17,9 @@ O sistema tem as mesmas telas do original, no navegador:
 | `/dashboard` | Evolução das minhas avaliações | `Dashboard.tsx` |
 | `/relatorio/<id>` | Relatório completo, com gráficos e versão para imprimir/PDF | `ReportView.tsx` |
 
-**Quem é o usuário?** O original usa o login da plataforma Manus. Aqui, cada navegador recebe
-um número guardado num cookie, e a pessoa continua a avaliação de onde parou no mesmo
-navegador. Não há senha: o controle de quem acessa é feito pelo Google Cloud (veja abaixo).
+**Quem é o usuário?** No Google Cloud, a pessoa entra com a conta Google e é identificada
+pelo e-mail (veja "Login com conta Google"). No seu computador, sem login, cada navegador
+recebe um número guardado num cookie.
 
 ## Estrutura
 
@@ -98,8 +98,9 @@ python api.py
 
 ## O que ficou diferente do original
 
-- **Login**: o original usa OAuth da plataforma Manus. Aqui cada navegador é um usuário
-  (cookie). Na API, também dá para informar o usuário pelo cabeçalho `X-User-Id`.
+- **Login**: o original usa OAuth da plataforma Manus. Aqui, no Google Cloud, o login é com
+  conta Google pelo IAP (veja "Login com conta Google"). No seu computador, sem IAP, cada
+  navegador é um usuário (cookie) e a API aceita o cabeçalho `X-User-Id`.
 - **Telas**: refeitas em HTML (Flask + Jinja), com o mesmo fluxo e visual do original.
   A exportação para Excel não foi feita; o relatório pode ser salvo em PDF pelo botão Imprimir.
 - **Lista de práticas**: vem da planilha *Avaliação MDM SEEC 2026*, e não mais dos scripts
@@ -169,7 +170,7 @@ gcloud projects add-iam-policy-binding $(gcloud config get-value project) \
 gcloud run deploy mdm-api --source . --region $REGIAO \
   --no-allow-unauthenticated \
   --max-instances 1 \
-  --set-env-vars MDM_PASTA_DADOS=/mnt/dados \
+  --update-env-vars MDM_PASTA_DADOS=/mnt/dados \
   --add-volume name=dados,type=cloud-storage,bucket=$BUCKET \
   --add-volume-mount volume=dados,mount-path=/mnt/dados
 
@@ -178,18 +179,89 @@ URL=$(gcloud run services describe mdm-api --region $REGIAO --format="value(stat
 curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" $URL/api/dimensoes
 ```
 
-Para **abrir as telas** com o acesso fechado, rode no Cloud Shell
+Para **abrir as telas** antes de ligar o login Google, rode no Cloud Shell
 `gcloud run services proxy mdm-api --region $REGIAO --port 8080`, clique em
 **Visualização na Web → Visualizar na porta 8080** e use o sistema nessa aba.
+Depois de ligar o login (seção abaixo), use direto o endereço `...run.app`.
 
 Por que essas opções:
 - **Bucket**: o disco do Cloud Run é apagado sempre que o serviço reinicia. Sem o bucket,
   as notas e os resultados se perderiam.
 - **`--max-instances 1`**: os dados são arquivos JSON, sem controle de gravações ao mesmo
   tempo. Com uma instância só, não há duas cópias do sistema gravando o mesmo arquivo.
-- **`--no-allow-unauthenticated`**: o sistema não tem senha própria. Assim, só quem tem
-  permissão no projeto Google consegue acessar. Se tirar essa proteção, qualquer pessoa com
-  o link poderá responder avaliações e ver todos os relatórios.
+- **`--no-allow-unauthenticated`**: o acesso fica fechado. Para liberar às pessoas, use o
+  login com conta Google (seção abaixo), e não o acesso público.
+- **`--update-env-vars`** (e não `--set-env-vars`): acrescenta a variável sem apagar as
+  outras, como as do login Google.
+
+### Login com conta Google (IAP)
+
+O login usa o **IAP (Identity-Aware Proxy)** do Google. Quem abre o endereço `...run.app`
+vê a tela de login do Google, e só entram as contas autorizadas. O IAP envia ao sistema um
+"crachá" assinado com o e-mail da pessoa; o sistema confere a assinatura (`mdm/usuario.py`)
+e guarda as avaliações pelo e-mail. Assim, cada pessoa vê as próprias avaliações em
+qualquer computador. O botão **Sair** fica no topo da tela.
+
+**1. Ligar o IAP no serviço (pelo console)**
+
+1. No console, abra **Cloud Run**, clique em **mdm-api** e vá na aba **Segurança**.
+2. Em autenticação, marque **Identity-Aware Proxy (IAP)** e salve. Se o console pedir para
+   ativar a API do IAP ou configurar a tela de consentimento, aceite.
+
+**2. Permitir pessoas de fora da organização do projeto (quase sempre necessário)**
+
+O login padrão do IAP só aceita contas da mesma organização Google do projeto. Para aceitar
+outras contas (por exemplo, e-mails `@df.gov.br` ou `@gmail.com`):
+
+1. Abra **Segurança → Identity-Aware Proxy**, aba **Aplicativos**. Na linha do **mdm-api**,
+   clique em **⋮ → Configurações**, escolha **OAuth personalizado → Gerar credenciais
+   automaticamente** e salve.
+2. Abra **Google Auth Platform → Público-alvo**: o tipo de usuário deve ser **Externo**.
+   Clique em **Publicar app** para ficar **Em produção**. Em modo "Teste", só entram até
+   100 pessoas cadastradas como testadoras.
+
+**3. Comandos no Cloud Shell**
+
+```bash
+REGIAO=southamerica-east1
+PROJETO=$(gcloud config get-value project)
+NUMERO=$(gcloud projects describe $PROJETO --format="value(projectNumber)")
+
+# Deixar o IAP chamar o sistema
+gcloud services enable iap.googleapis.com
+gcloud services identity create --service=iap.googleapis.com --project=$PROJETO
+gcloud run services add-iam-policy-binding mdm-api --region=$REGIAO \
+  --member=serviceAccount:service-$NUMERO@gcp-sa-iap.iam.gserviceaccount.com \
+  --role=roles/run.invoker
+
+# Ligar a conferência do crachá no sistema
+gcloud run services update mdm-api --region=$REGIAO \
+  --update-env-vars IAP_AUDIENCE=/projects/$NUMERO/locations/$REGIAO/services/mdm-api
+```
+
+**4. Dizer quem pode entrar** (escolha um jeito)
+
+```bash
+# Jeito A: pessoa por pessoa (repita para cada e-mail)
+gcloud iap web add-iam-policy-binding --region=$REGIAO --resource-type=cloud-run --service=mdm-api \
+  --role=roles/iap.httpsResourceAccessor --member=user:fulano@economia.df.gov.br
+
+# Jeito B: qualquer conta Google com e-mail do GDF
+gcloud iap web add-iam-policy-binding --region=$REGIAO --resource-type=cloud-run --service=mdm-api \
+  --role=roles/iap.httpsResourceAccessor --member=allAuthenticatedUsers
+gcloud run services update mdm-api --region=$REGIAO --update-env-vars DOMINIOS_PERMITIDOS=df.gov.br
+```
+
+No jeito B, o Google deixa entrar qualquer conta, e o próprio sistema recusa quem não tiver
+e-mail terminado em `df.gov.br` (ou num subdomínio, como `economia.df.gov.br`).
+
+Para ver quem tem acesso: `gcloud iap web get-iam-policy --region=$REGIAO --resource-type=cloud-run --service=mdm-api`.
+Para tirar alguém, use `remove-iam-policy-binding` no lugar de `add-iam-policy-binding`.
+
+**Atenção:** a pessoa precisa ter uma **conta Google** com aquele e-mail. Se o e-mail do
+órgão não for do Google (por exemplo, Outlook), ela pode criar uma conta Google usando o
+e-mail de trabalho em https://accounts.google.com/signup, na opção "usar meu endereço de
+e-mail atual".
 
 ### Publicar sozinho a cada mudança no GitHub (opcional)
 

@@ -16,12 +16,18 @@
         <strong>MDM - Governança Pública</strong>
       </a>
       {% set atual = request.endpoint %}
+      {% block menu %}
       <nav class="menu">
         <a href="{{ url_for('paginas.inicio') }}" class="{{ 'ativo' if atual == 'paginas.inicio' }}">Início</a>
         <a href="{{ url_for('paginas.questionario') }}" class="{{ 'ativo' if atual in ('paginas.questionario', 'paginas.respondente') }}">Avaliação</a>
         <a href="{{ url_for('paginas.resultados') }}" class="{{ 'ativo' if atual == 'paginas.resultados' }}">Resultado parcial</a>
         <a href="{{ url_for('paginas.dashboard') }}" class="{{ 'ativo' if atual == 'paginas.dashboard' }}">Dashboard</a>
+        {% if email_logado %}
+          <span class="usuario" title="Conta Google conectada">👤 {{ email_logado }}</span>
+          <a href="{{ link_sair }}">Sair</a>
+        {% endif %}
       </nav>
+      {% endblock %}
     </div>
   </header>
 

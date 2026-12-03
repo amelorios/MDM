@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block largura %}estreito{% endblock %}
+{% block menu %}{% endblock %}
+{% block conteudo %}
+<div class="cartao" style="max-width: 560px; margin: 40px auto; text-align: center;">
+  <div class="corpo" style="padding-top: 32px;">
+    <p style="font-size: 46px; margin: 0;">🔒</p>
+    <h2 style="margin-bottom: 8px;">Acesso não autorizado</h2>
+    <p class="cinza">Não foi possível confirmar seu login, ou sua conta Google não tem permissão para usar o sistema.</p>
+    <p class="cinza pequeno">Se você acha que deveria ter acesso, peça ao administrador do sistema para liberar o seu e-mail.</p>
+    <a class="botao" href="/?gcp-iap-mode=CLEAR_LOGIN_COOKIE">Entrar com outra conta</a>
+  </div>
+</div>
+{% endblock %}

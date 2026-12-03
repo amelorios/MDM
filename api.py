@@ -15,13 +15,14 @@ import os
 import secrets
 from datetime import timedelta
 
-from flask import Flask, abort, jsonify, request
+from flask import Flask, abort, g, jsonify, render_template, request
 
 from mdm import repositorio
 from mdm.paginas import paginas
 from mdm.respondente import validar_respondente
 from mdm.resultado import calcular_resultado_do_usuario, finalizar_avaliacao
-from mdm.usuario import usuario_atual
+from mdm.usuario import (CABECALHO_IAP, AcessoNegado, login_google_ativo, usuario_atual,
+                         verificar_cracha)
 
 
 def chave_secreta():
@@ -49,8 +50,28 @@ app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=31)
 app.register_blueprint(paginas)  # as telas (mdm/paginas.py)
 
 
+@app.before_request
+def conferir_login():
+    """Com login Google ligado, todo acesso precisa de um crachá válido do IAP."""
+    if login_google_ativo() and request.endpoint != "static":  # o CSS não tem dados, fica liberado
+        g.email = verificar_cracha(request.headers.get(CABECALHO_IAP))
+
+
+@app.errorhandler(AcessoNegado)
+def acesso_negado(erro):
+    app.logger.warning("Acesso negado: %s", erro)
+    if request.path.startswith("/api/"):
+        return jsonify({"erro": "Acesso negado"}), 403
+    return render_template("acesso_negado.html"), 403
+
+
 def usuario_logado():
-    """Usuário do cabeçalho X-User-Id, se vier; senão, o do cookie do navegador."""
+    """
+    Usuário das rotas da API. Com login Google, é sempre o e-mail de quem entrou.
+    Sem login (testes no computador), aceita o cabeçalho X-User-Id ou usa o cookie.
+    """
+    if login_google_ativo():
+        return usuario_atual()
     valor = request.headers.get("X-User-Id", "")
     if valor:
         if not valor.isdigit():
