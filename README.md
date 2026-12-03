@@ -127,16 +127,22 @@ gcloud config set project MEU-PROJETO
 REGIAO=southamerica-east1          # São Paulo
 BUCKET=mdm-dados-seec
 
-# 2. Criar o bucket onde as respostas ficam gravadas
-gcloud storage buckets create gs://$BUCKET --location=$REGIAO
-
-# 3. Dar ao Cloud Run permissão de ler e gravar no bucket
+# 2. Ativar as APIs (isso também cria a conta de serviço usada no passo 4)
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
 NUMERO=$(gcloud projects describe $(gcloud config get-value project) --format="value(projectNumber)")
-gcloud storage buckets add-iam-policy-binding gs://$BUCKET \
-  --member="serviceAccount:$NUMERO-compute@developer.gserviceaccount.com" \
-  --role="roles/storage.objectUser"
+CONTA="$NUMERO-compute@developer.gserviceaccount.com"
+gcloud iam service-accounts describe $CONTA   # se der "does not exist", espere 1 minuto e repita
 
-# 4. Publicar (responda "y" se ele pedir para ativar APIs)
+# 3. Criar o bucket e dar ao Cloud Run permissão de ler e gravar nele
+gcloud storage buckets create gs://$BUCKET --location=$REGIAO
+gcloud storage buckets add-iam-policy-binding gs://$BUCKET \
+  --member="serviceAccount:$CONTA" --role="roles/storage.objectUser"
+
+# 4. Dar permissão para montar o sistema a partir do código
+gcloud projects add-iam-policy-binding $(gcloud config get-value project) \
+  --member="serviceAccount:$CONTA" --role="roles/run.builder"
+
+# 5. Publicar (espere 2 minutos depois do passo 4; responda "y" se ele perguntar algo)
 gcloud run deploy mdm-api --source . --region $REGIAO \
   --no-allow-unauthenticated \
   --max-instances 1 \
@@ -144,7 +150,7 @@ gcloud run deploy mdm-api --source . --region $REGIAO \
   --add-volume name=dados,type=cloud-storage,bucket=$BUCKET \
   --add-volume-mount volume=dados,mount-path=/mnt/dados
 
-# 5. Testar (o comando acima mostra a "Service URL")
+# 6. Testar (o comando acima mostra a "Service URL")
 URL=$(gcloud run services describe mdm-api --region $REGIAO --format="value(status.url)")
 curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" $URL/api/dimensoes
 ```
@@ -169,5 +175,5 @@ um commit novo na branch `main`:
 3. Em **Branch**, deixe `^main$`; em **Tipo de build**, escolha **Google Cloud Buildpacks**.
 4. Salve. A partir daí, cada `git push` na `main` gera uma versão nova.
 
-Sem isso, para publicar uma versão nova basta rodar `git pull` no Cloud Shell e repetir o comando do passo 4. Para ver os erros:
+Sem isso, para publicar uma versão nova basta rodar `git pull` no Cloud Shell e repetir o comando do passo 5. Para ver os erros:
 `gcloud run services logs read mdm-api --region $REGIAO`.
