@@ -5,8 +5,8 @@ Telas do sistema (equivalem às páginas React de client/src/pages/).
   /respondente        RespondentInfo.tsx  dados de quem responde
   /questionario       Questionnaire.tsx   práticas de cada dimensão, nota 0 a 5
   /resultados         Results.tsx         resultado parcial (antes de finalizar)
-  /dashboard          Dashboard.tsx       evolução das minhas avaliações
-  /relatorio/<id>     ReportView.tsx      relatório completo de uma avaliação
+  /dashboard          Dashboard.tsx       evolução das minhas avaliações + matriz de KPAs
+  /relatorio/<id>     ReportView.tsx      relatório completo de uma avaliação + matriz de KPAs
 """
 
 from collections import Counter
@@ -17,6 +17,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from . import repositorio
 from .calculo import NIVEIS_MATURIDADE, obter_cor_diagnostico
 from .graficos import grafico_barras, grafico_linha
+from .matriz import CORES_NIVEL as CORES_NIVEL_MATRIZ, SITUACOES as SITUACOES_KPA, calcular_matriz
 from .respondente import validar_respondente
 from .resultado import calcular_resultado_do_usuario, finalizar_avaliacao
 from .usuario import email_logado, link_sair, login_google_ativo, usuario_atual
@@ -57,6 +58,7 @@ def filtro_cor(diagnostico):
 def dados_para_todas_as_telas():
     cores_nivel = {0: "#94a3b8", 1: "#ef4444", 2: "#f97316", 3: "#f59e0b", 4: "#3b82f6", 5: "#10b981"}
     return {"NIVEIS": NIVEIS_MATURIDADE, "COR_NIVEL": cores_nivel,
+            "COR_NIVEL_MATRIZ": CORES_NIVEL_MATRIZ, "SITUACOES_KPA": SITUACOES_KPA,
             "NOME_NIVEL": {n["nivel"]: n["descricao"] for n in NIVEIS_MATURIDADE},
             "login_google": login_google_ativo(), "email_logado": email_logado(), "link_sair": link_sair()}
 
@@ -196,13 +198,16 @@ def resultados():
 
 @paginas.get("/dashboard")
 def dashboard():
-    meus = sorted(repositorio.obter_resultados_do_usuario(usuario_atual()), key=lambda r: r["created_at"])
+    meus = sorted(repositorio.obter_resultados_do_usuario(usuario_atual()), key=lambda r: (r["created_at"], r["id"]))
     if not meus:
         return render_template("vazio.html", titulo="Nenhum resultado disponível",
                                texto="Finalize uma avaliação para ver o dashboard.")
     linha = grafico_linha([(filtro_data(r["created_at"]), r["nota_final"]) for r in meus])
+    # Matriz de KPAs de cada avaliação (a última aparece completa na tela)
+    matrizes = {r["id"]: calcular_matriz(r.get("avaliacoes_por_pratica") or []) for r in meus}
     return render_template("dashboard.html", resultados=meus, grafico=linha,
-                           evolucao=meus[-1]["nota_final"] - meus[0]["nota_final"])
+                           evolucao=meus[-1]["nota_final"] - meus[0]["nota_final"],
+                           matrizes=matrizes, matriz=matrizes[meus[-1]["id"]])
 
 
 # ---------------------------------------------------------------------
@@ -253,6 +258,7 @@ def relatorio(resultado_id):
     return render_template(
         "relatorio.html",
         r=r,
+        matriz=calcular_matriz(praticas),
         dimensoes=dimensoes,
         por_criterio=por_criterio,
         total_praticas_avaliadas=len(praticas),

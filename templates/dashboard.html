@@ -15,6 +15,8 @@
   <div class="cartao" style="margin: 0;"><div class="cab"><p>Evolução</p></div><div class="corpo"><b style="font-size: 30px; color: {{ '#16a34a' if evolucao >= 0 else '#dc2626' }};">{{ '+' if evolucao >= 0 }}{{ evolucao | nota }}</b></div></div>
 </div>
 
+{% with titulo_matriz = "Matriz de KPAs da última avaliação (" ~ (ultimo.created_at | data) ~ ")" %}{% include "_matriz_kpas.html" %}{% endwith %}
+
 <div class="cartao">
   <div class="cab"><h2>Evolução temporal da nota final</h2><p>Acompanhamento da nota MDM ao longo do tempo</p></div>
   <div class="corpo">{{ grafico }}</div>
@@ -24,7 +26,7 @@
   <div class="cab"><h2>Histórico de avaliações</h2></div>
   <div class="corpo tabela-rolagem">
     <table class="tabela">
-      <thead><tr><th>Data</th><th>Órgão</th><th>Nota final</th><th>Diagnóstico</th><th>Práticas respondidas</th><th></th></tr></thead>
+      <thead><tr><th>Data</th><th>Órgão</th><th>Nota final</th><th>Diagnóstico</th><th>Nível de maturidade</th><th>Práticas respondidas</th><th></th></tr></thead>
       <tbody>
         {% for r in resultados | reverse %}
           <tr>
@@ -32,6 +34,8 @@
             <td>{{ r.orgao }}</td>
             <td><b>{{ r.nota_final | nota }}</b></td>
             <td><span class="selo" style="background: {{ r.diagnostico | cor }}">{{ r.diagnostico }}</span></td>
+            {% set m = matrizes[r.id] %}
+            <td>{% if m %}<span class="selo" style="background: {{ COR_NIVEL_MATRIZ[m.nivel] }}; color: {{ '#fff' if m.nivel >= 3 else 'var(--texto)' }}">{{ m.nivel }} – {{ m.nivel_nome }}</span>{% endif %}</td>
             <td>{{ r.praticas_respondidas }}/{{ r.total_praticas }}</td>
             <td><a href="{{ url_for('paginas.relatorio', resultado_id=r.id) }}">Ver relatório</a></td>
           </tr>

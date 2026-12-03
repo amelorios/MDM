@@ -14,8 +14,8 @@ O sistema tem as mesmas telas do original, no navegador:
 | `/respondente` | Dados de quem responde (nome, e-mail, cargo, órgão, processo SEI) | `RespondentInfo.tsx` |
 | `/questionario` | Práticas de cada dimensão, nota de 0 a 5 e evidência (salva a cada clique) | `Questionnaire.tsx` |
 | `/resultados` | Resultado parcial, antes de finalizar | `Results.tsx` |
-| `/dashboard` | Evolução das minhas avaliações | `Dashboard.tsx` |
-| `/relatorio/<id>` | Relatório completo, com gráficos e versão para imprimir/PDF | `ReportView.tsx` |
+| `/dashboard` | Evolução das minhas avaliações, nível de maturidade e matriz de KPAs da última avaliação | `Dashboard.tsx` |
+| `/relatorio/<id>` | Relatório completo, com gráficos, nível de maturidade, matriz de KPAs, próximo degrau e versão para imprimir/PDF | `ReportView.tsx` |
 
 **Quem é o usuário?** No Google Cloud, a pessoa entra com a conta Google e é identificada
 pelo e-mail (veja "Login com conta Google"). No seu computador, sem login, cada navegador
@@ -31,6 +31,7 @@ MDM/
 │   ├── praticas.json           90 práticas (com o código, ex.: "1.1.1")
 │   ├── orgaos.json             105 órgãos do GDF
 │   ├── niveis_maturidade.json  níveis 0 a 5
+│   ├── kpas.json               matriz de KPAs: 6 elementos × níveis 2 a 5, 37 KPAs
 │   └── diagnosticos.json       faixas de nota (Otimizado, Sustentado, Básico, Limitado)
 ├── mdm/
 │   ├── calculo.py              regras de cálculo          (era shared/mdm.ts)
@@ -38,6 +39,7 @@ MDM/
 │   ├── resultado.py            resultado completo         (era server/mdm.ts)
 │   ├── respondente.py          validação do respondente   (era RespondentInfo.tsx)
 │   ├── paginas.py              rotas das telas            (era client/src/pages/)
+│   ├── matriz.py               matriz de KPAs e nível de maturidade (novo)
 │   ├── graficos.py             gráficos em SVG            (era a biblioteca recharts)
 │   └── usuario.py              identifica o navegador     (substitui o login OAuth)
 ├── templates/                  HTML das telas
@@ -76,6 +78,36 @@ python api.py
 3. **Dimensão** = média dos critérios.
 4. **Nota final** = média das dimensões.
 5. **Diagnóstico**: 4 ou mais = Otimizado; de 3 a 3,99 = Sustentado; de 2 a 2,99 = Básico; abaixo de 2 = Limitado.
+
+## Nível de maturidade e matriz de KPAs
+
+Além da nota final, o Dashboard e o Relatório mostram o **nível de maturidade** do órgão,
+numa escada de 5 níveis inspirada no CMM e no IA-CM: 1 Inicial, 2 Estruturado,
+3 Integrado, 4 Gerenciado e 5 Otimizado.
+
+As 90 práticas do questionário estão agrupadas em **37 KPAs** (Áreas-Chave de Processo),
+organizadas numa matriz de **6 elementos** (Liderança, Estratégia, Controle, Integridade,
+Ambiental, Social) × **níveis 2 a 5**. A matriz fica em `dados/kpas.json`: para mudar
+quais práticas formam cada KPA, edite a lista `praticas` (pelo código, ex.: `"1.1.1"`).
+Cada prática deve aparecer em uma única KPA (o teste `tests/test_matriz.py` confere).
+
+1. **Situação da KPA**, pelas notas das suas práticas (sem as notas 0):
+   - Institucionalizada: média ≥ 4,5 e menor nota ≥ 4
+   - Atendida: média ≥ 4,0 e menor nota ≥ 3
+   - Parcial: média ≥ 3,0, sem chegar a Atendida
+   - Não atendida: média abaixo de 3,0
+   - Se todas as práticas forem 0, a KPA fica "Não se aplica" e não impede a subida.
+2. **Nível de cada elemento**: sobe um degrau de cada vez (2, 3, 4) enquanto todas as KPAs
+   do degrau estiverem atendidas. Para o nível 5, as KPAs dos níveis 2 a 4 precisam estar
+   institucionalizadas e as do nível 5, atendidas.
+3. **Nível do órgão** = o menor nível entre os 6 elementos.
+
+O Relatório também lista o **próximo degrau**: as KPAs que faltam para o órgão subir de
+nível, que são as prioridades do Plano de Ação. O cálculo usa as notas já gravadas, então
+funciona também para as avaliações finalizadas antes desta versão.
+
+O nível de maturidade e o diagnóstico pela nota são coisas diferentes: um órgão pode ter
+nota alta ("Otimizado") e ainda estar no nível 2, se alguma KPA de base estiver fraca.
 
 ## Rotas da API
 

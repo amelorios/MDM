@@ -59,6 +59,7 @@ def calcular_resultado(avaliacoes):
                 notas_praticas.append(avaliacao["nivel"])
                 praticas_respondidas += 1
                 avaliacoes_por_pratica.append({
+                    "pratica_codigo": pratica.get("codigo"),
                     "pratica_nome": pratica["nome"],
                     "criterio_nome": criterio["nome"],
                     "dimensao_nome": dimensao["nome"],

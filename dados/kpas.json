@@ -1,0 +1,518 @@
+{
+  "_sobre": "Matriz de KPAs (Áreas-Chave de Processo) do MDM. Cada KPA agrupa práticas do questionário pelo código. Cada prática do MDM aparece em uma única KPA.",
+  "elementos": [
+    {
+      "sigla": "L",
+      "nome": "Liderança e estruturas de governança"
+    },
+    {
+      "sigla": "E",
+      "nome": "Estratégia, desempenho e serviços"
+    },
+    {
+      "sigla": "C",
+      "nome": "Controle, riscos e conformidade"
+    },
+    {
+      "sigla": "I",
+      "nome": "Integridade, transparência e accountability"
+    },
+    {
+      "sigla": "A",
+      "nome": "Sustentabilidade ambiental"
+    },
+    {
+      "sigla": "S",
+      "nome": "Responsabilidade social e relação com a sociedade"
+    }
+  ],
+  "niveis": [
+    {
+      "nivel": 1,
+      "nome": "Inicial",
+      "pergunta": "Existe alguém cuidando?"
+    },
+    {
+      "nivel": 2,
+      "nome": "Estruturado",
+      "pergunta": "As estruturas existem e funcionam?"
+    },
+    {
+      "nivel": 3,
+      "nome": "Integrado",
+      "pergunta": "As práticas são padrão e se conectam?"
+    },
+    {
+      "nivel": 4,
+      "nome": "Gerenciado",
+      "pergunta": "Medimos e decidimos com dados?"
+    },
+    {
+      "nivel": 5,
+      "nome": "Otimizado",
+      "pergunta": "Aprendemos e nos adaptamos?"
+    }
+  ],
+  "kpas": [
+    {
+      "codigo": "L2.1",
+      "nivel": 2,
+      "elemento": "L",
+      "nome": "Comitê Interno de Governança (CIG) em funcionamento",
+      "meta": "CIG instituído por ato formal, composto pela alta administração, com calendário de reuniões cumprido e atas publicadas.",
+      "base_normativa": "Dec. 39.736/2019; Port. CGDF 141/2024 (arts. 3º §3º e 6º, como referência); TCU prática 1.1",
+      "praticas": [
+        "1.1.1",
+        "1.1.4"
+      ]
+    },
+    {
+      "codigo": "L2.2",
+      "nivel": 2,
+      "elemento": "L",
+      "nome": "Área / agente de governança",
+      "meta": "Unidade ou agente formalmente designado apoia o CIG, acompanha as práticas e tem fluxo de reporte definido.",
+      "base_normativa": "MDM práticas 1.2.1 a 1.2.3; Regimento CGDF arts. 117-118 (referência)",
+      "praticas": [
+        "1.2.1",
+        "1.2.3"
+      ]
+    },
+    {
+      "codigo": "L3.1",
+      "nivel": 3,
+      "elemento": "L",
+      "nome": "Governança de pessoas e capacidade da liderança",
+      "meta": "Critérios para ocupação de cargos de liderança, plano de capacitação da alta administração e gestão por competências.",
+      "base_normativa": "TCU prática 1.3; Port. 117/2021 art. 1º VIII; Regimento CGDF art. 116 VI",
+      "praticas": [
+        "1.1.3",
+        "1.13.1",
+        "1.13.2",
+        "1.13.3",
+        "1.13.4",
+        "1.13.5"
+      ]
+    },
+    {
+      "codigo": "L4.1",
+      "nivel": 4,
+      "elemento": "L",
+      "nome": "Monitoramento da governança pelo CIG",
+      "meta": "O CIG trata pautas de governança, a área de governança acompanha as práticas e as reuniões e capacitações são medidas por indicadores.",
+      "base_normativa": "Passo a Passo MDM (itens 3.1 e 6); Port. 141/2024 art. 4º",
+      "praticas": [
+        "1.1.2",
+        "1.2.2",
+        "1.18.1",
+        "1.18.10"
+      ]
+    },
+    {
+      "codigo": "L5.1",
+      "nivel": 5,
+      "elemento": "L",
+      "nome": "Planejamento e revisão da própria governança",
+      "meta": "As práticas de governança estão planejadas no PEI e são revistas a cada ciclo de avaliação.",
+      "base_normativa": "TCU prática 1.1; Port. 117/2021 art. 6º IV; ENAP (2025)",
+      "praticas": [
+        "1.3.4"
+      ]
+    },
+    {
+      "codigo": "E2.1",
+      "nivel": 2,
+      "elemento": "E",
+      "nome": "Planejamento estratégico",
+      "meta": "Plano estratégico formalizado, com missão, objetivos e metas, aprovado pela alta administração e publicado.",
+      "base_normativa": "Dec. 39.736/2019 (mecanismo estratégia); TCU práticas 2.2 e 2.3",
+      "praticas": [
+        "1.3.1",
+        "1.3.2"
+      ]
+    },
+    {
+      "codigo": "E3.1",
+      "nivel": 3,
+      "elemento": "E",
+      "nome": "Gestão de processos",
+      "meta": "Cadeia de valor e processos críticos mapeados, padronizados e com donos definidos.",
+      "base_normativa": "Port. 141/2024 art. 4º II 'c'; TCU prática 2.3",
+      "praticas": [
+        "1.4.1"
+      ]
+    },
+    {
+      "codigo": "E3.2",
+      "nivel": 3,
+      "elemento": "E",
+      "nome": "Governança de serviços",
+      "meta": "Serviços ao usuário catalogados (carta de serviços), com padrões de qualidade e avaliação de satisfação.",
+      "base_normativa": "Lei 13.460/2017; TCU prática 3.3",
+      "praticas": [
+        "1.16.1"
+      ]
+    },
+    {
+      "codigo": "E3.3",
+      "nivel": 3,
+      "elemento": "E",
+      "nome": "Governança de dados",
+      "meta": "Política de dados e de proteção de dados pessoais, papéis definidos e inventário de dados.",
+      "base_normativa": "Lei 13.709/2018 (LGPD); Lei 12.527/2011 (LAI)",
+      "praticas": [
+        "1.14.1",
+        "1.14.2",
+        "1.14.3",
+        "1.14.4",
+        "1.14.5"
+      ]
+    },
+    {
+      "codigo": "E4.1",
+      "nivel": 4,
+      "elemento": "E",
+      "nome": "Monitoramento da estratégia por indicadores",
+      "meta": "O plano estratégico, os processos e as contratações são acompanhados por indicadores reportados ao CIG.",
+      "base_normativa": "Port. 141/2024 art. 4º II 'a'; TCU práticas 2.4 e 2.5; Regimento CGDF art. 117 VI",
+      "praticas": [
+        "1.3.3",
+        "1.18.2",
+        "1.18.3",
+        "1.18.11"
+      ]
+    },
+    {
+      "codigo": "E5.1",
+      "nivel": 5,
+      "elemento": "E",
+      "nome": "Inovação",
+      "meta": "Programa ou laboratório de inovação ativo, com soluções avaliadas e incorporadas à rotina.",
+      "base_normativa": "Port. 141/2024 (CIG e CGDFLab, como referência)",
+      "praticas": [
+        "1.17.1",
+        "1.17.2",
+        "1.17.3"
+      ]
+    },
+    {
+      "codigo": "C2.1",
+      "nivel": 2,
+      "elemento": "C",
+      "nome": "Controle interno (segunda linha)",
+      "meta": "Unidade de controle interno designada, com plano de trabalho e acompanhamento de recomendações.",
+      "base_normativa": "Regimento CGDF art. 76 (modelo das três linhas do IIA; Dec. 34.367/2013); COSO 2013 (Port. 247/2016)",
+      "praticas": [
+        "1.5.1"
+      ]
+    },
+    {
+      "codigo": "C3.1",
+      "nivel": 3,
+      "elemento": "C",
+      "nome": "Gestão de riscos",
+      "meta": "Política de riscos aprovada, metodologia aplicada aos processos críticos e planos de tratamento acompanhados.",
+      "base_normativa": "Port. 247/2016 (ISO 31000/31010, COSO); Port. 117/2021 art. 4º III; TCU prática 2.1",
+      "praticas": [
+        "1.6.1",
+        "1.6.3"
+      ]
+    },
+    {
+      "codigo": "C3.2",
+      "nivel": 3,
+      "elemento": "C",
+      "nome": "Conformidade",
+      "meta": "Obrigações legais do órgão inventariadas e verificadas periodicamente.",
+      "base_normativa": "Dec. 39.736/2019 (Governança Pública e Compliance); Port. 117/2021 art. 1º VI",
+      "praticas": [
+        "1.12.1",
+        "1.12.2"
+      ]
+    },
+    {
+      "codigo": "C3.3",
+      "nivel": 3,
+      "elemento": "C",
+      "nome": "Governança nas contratações",
+      "meta": "Plano de contratações, gestão de riscos nas contratações e designação formal de gestores e fiscais.",
+      "base_normativa": "Lei 14.133/2021",
+      "praticas": [
+        "1.15.1",
+        "1.15.2"
+      ]
+    },
+    {
+      "codigo": "C4.1",
+      "nivel": 4,
+      "elemento": "C",
+      "nome": "Medição de riscos e de recomendações de controle",
+      "meta": "Os planos de tratamento de riscos e o atendimento às recomendações dos órgãos de controle são medidos por indicadores.",
+      "base_normativa": "Regimento CGDF art. 76 II; TCU prática 3.4; IA-CM",
+      "praticas": [
+        "1.18.4",
+        "1.18.6"
+      ]
+    },
+    {
+      "codigo": "C5.1",
+      "nivel": 5,
+      "elemento": "C",
+      "nome": "Integração entre riscos e governança",
+      "meta": "A gestão de riscos cobre as próprias práticas de governança, ligando riscos, estratégia e integridade.",
+      "base_normativa": "Costa et al. (artigo LARA/DANI); COSO ERM 2017",
+      "praticas": [
+        "1.6.2"
+      ]
+    },
+    {
+      "codigo": "I2.1",
+      "nivel": 2,
+      "elemento": "I",
+      "nome": "Ouvidoria",
+      "meta": "Ouvidoria em funcionamento, integrada ao SIGO/DF, com prazos de resposta cumpridos e relatórios.",
+      "base_normativa": "Lei Distrital 4.896/2012 (SIGO/DF); Lei 13.460/2017; Port. 117/2021 art. 7º VII",
+      "praticas": [
+        "1.10.1"
+      ]
+    },
+    {
+      "codigo": "I2.2",
+      "nivel": 2,
+      "elemento": "I",
+      "nome": "Correição",
+      "meta": "Instância correcional definida, com fluxo de apuração e responsabilização disciplinar.",
+      "base_normativa": "Port. 247/2016 art. 3º IV; Regimento CGDF arts. 56 e ss. (SUCOR)",
+      "praticas": [
+        "1.11.1"
+      ]
+    },
+    {
+      "codigo": "I2.3",
+      "nivel": 2,
+      "elemento": "I",
+      "nome": "Transparência ativa",
+      "meta": "Seção de governança no sítio com atas, planos, relatórios e resultados atualizados.",
+      "base_normativa": "Lei 12.527/2011 (LAI); Port. 141/2024 art. 6º; TCU prática 3.1",
+      "praticas": [
+        "1.9.1",
+        "1.9.2",
+        "1.9.3"
+      ]
+    },
+    {
+      "codigo": "I3.1",
+      "nivel": 3,
+      "elemento": "I",
+      "nome": "Programa de integridade pública",
+      "meta": "Plano de Integridade aprovado pelo CIG, com riscos de integridade mapeados, código de ética e capacitação.",
+      "base_normativa": "Port. 247/2016 (PREIP); Port. 117/2021 (eixos art. 4º e etapas art. 7º); TCU prática 1.2",
+      "praticas": [
+        "1.7.1",
+        "1.7.3"
+      ]
+    },
+    {
+      "codigo": "I3.2",
+      "nivel": 3,
+      "elemento": "I",
+      "nome": "Integridade privada nas contratações",
+      "meta": "Rotina para exigir e acompanhar programas de integridade de contratadas com valor global a partir de R$ 5 milhões.",
+      "base_normativa": "Lei Distrital 6.112/2018; Dec. 40.388/2020; Port. CGDF 53/2020 e 79/2024; Parecer PGDF 480/2025",
+      "praticas": [
+        "1.8.1"
+      ]
+    },
+    {
+      "codigo": "I4.1",
+      "nivel": 4,
+      "elemento": "I",
+      "nome": "Indicadores de integridade, transparência e accountability",
+      "meta": "Riscos de integridade, correição, transparência e ouvidoria são acompanhados por indicadores.",
+      "base_normativa": "Port. 117/2021 arts. 4º V e 5º V; Port. 247/2016 (Anexo I, item I 'd')",
+      "praticas": [
+        "1.18.5",
+        "1.18.7",
+        "1.18.8",
+        "1.18.9"
+      ]
+    },
+    {
+      "codigo": "I5.1",
+      "nivel": 5,
+      "elemento": "I",
+      "nome": "Cultura de ética e cidadania",
+      "meta": "A ética e a cidadania são promovidas de forma contínua, como parte da cultura do órgão.",
+      "base_normativa": "Port. 117/2021 arts. 5º VI e 7º VIII-IX",
+      "praticas": [
+        "1.7.2"
+      ]
+    },
+    {
+      "codigo": "A2.1",
+      "nivel": 2,
+      "elemento": "A",
+      "nome": "Governança ambiental",
+      "meta": "Responsável ou comissão designada para a agenda ambiental, com diretrizes aprovadas.",
+      "base_normativa": "Res. CGOV 04/2024 (dimensão ASG); ISO IWA 48:2024",
+      "praticas": [
+        "2.1.1",
+        "2.1.2",
+        "2.1.3"
+      ]
+    },
+    {
+      "codigo": "A3.1",
+      "nivel": 3,
+      "elemento": "A",
+      "nome": "Plano de Logística Sustentável (PLS)",
+      "meta": "PLS aprovado, publicado e em execução.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG); TCU iESGo",
+      "praticas": [
+        "2.2.1",
+        "2.2.2",
+        "2.2.3"
+      ]
+    },
+    {
+      "codigo": "A3.2",
+      "nivel": 3,
+      "elemento": "A",
+      "nome": "Redução de consumo",
+      "meta": "Metas e ações para reduzir consumo de energia, água, papel e outros insumos.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG)",
+      "praticas": [
+        "2.3.1",
+        "2.3.2",
+        "2.3.3",
+        "2.3.4"
+      ]
+    },
+    {
+      "codigo": "A3.3",
+      "nivel": 3,
+      "elemento": "A",
+      "nome": "Infraestrutura e saneamento",
+      "meta": "Edificações e serviços com práticas de eficiência, resíduos e saneamento.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG)",
+      "praticas": [
+        "2.4.1"
+      ]
+    },
+    {
+      "codigo": "A4.1",
+      "nivel": 4,
+      "elemento": "A",
+      "nome": "Indicadores ambientais",
+      "meta": "Indicadores ambientais com metas, monitorados pelo CIG.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG); TCU iESGo",
+      "praticas": [
+        "2.7.1",
+        "2.7.2",
+        "2.7.3",
+        "2.7.4",
+        "2.7.5"
+      ]
+    },
+    {
+      "codigo": "A4.2",
+      "nivel": 4,
+      "elemento": "A",
+      "nome": "Impacto ambiental das políticas públicas",
+      "meta": "Impactos ambientais dos programas do órgão avaliados e considerados nas decisões.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG); ISO IWA 48:2024",
+      "praticas": [
+        "2.5.1",
+        "2.5.2",
+        "2.5.3"
+      ]
+    },
+    {
+      "codigo": "A5.1",
+      "nivel": 5,
+      "elemento": "A",
+      "nome": "Modelos de sustentabilidade ambiental",
+      "meta": "Práticas ambientais consolidadas e reconhecidas (certificações, economia circular, compras sustentáveis).",
+      "base_normativa": "ISO IWA 48:2024; TCU iESGo",
+      "praticas": [
+        "2.6.1"
+      ]
+    },
+    {
+      "codigo": "S2.1",
+      "nivel": 2,
+      "elemento": "S",
+      "nome": "Acessibilidade e atendimento ao público",
+      "meta": "Canais de atendimento acessíveis, com padrões de atendimento definidos.",
+      "base_normativa": "Lei 13.460/2017; Lei 13.146/2015 (LBI)",
+      "praticas": [
+        "3.2.1",
+        "3.2.2"
+      ]
+    },
+    {
+      "codigo": "S3.1",
+      "nivel": 3,
+      "elemento": "S",
+      "nome": "Direitos humanos, inclusão e diversidade",
+      "meta": "Ações estruturadas de inclusão e diversidade no público interno e nos serviços.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG)",
+      "praticas": [
+        "3.1.1",
+        "3.1.2",
+        "3.1.3"
+      ]
+    },
+    {
+      "codigo": "S3.2",
+      "nivel": 3,
+      "elemento": "S",
+      "nome": "Saúde, qualidade de vida e bem-estar no trabalho",
+      "meta": "Programa de qualidade de vida no trabalho com ações regulares.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG)",
+      "praticas": [
+        "3.5.1",
+        "3.5.2",
+        "3.5.3"
+      ]
+    },
+    {
+      "codigo": "S4.1",
+      "nivel": 4,
+      "elemento": "S",
+      "nome": "Indicadores sociais",
+      "meta": "Indicadores sociais com metas, monitorados pelo CIG.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG); TCU iESGo",
+      "praticas": [
+        "3.6.1",
+        "3.6.2",
+        "3.6.3",
+        "3.6.4"
+      ]
+    },
+    {
+      "codigo": "S4.2",
+      "nivel": 4,
+      "elemento": "S",
+      "nome": "Impacto social das políticas públicas",
+      "meta": "Impactos sociais dos programas avaliados e usados para ajustar as políticas.",
+      "base_normativa": "Res. CGOV 04/2024 (ASG)",
+      "praticas": [
+        "3.4.1",
+        "3.4.2"
+      ]
+    },
+    {
+      "codigo": "S5.1",
+      "nivel": 5,
+      "elemento": "S",
+      "nome": "Participação social e engajamento comunitário",
+      "meta": "Sociedade participa da formulação e avaliação (conselhos, consultas, cocriação).",
+      "base_normativa": "Lei 13.460/2017; ENAP (2025)",
+      "praticas": [
+        "3.3.1",
+        "3.3.2"
+      ]
+    }
+  ]
+}

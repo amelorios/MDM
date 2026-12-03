@@ -1,0 +1,91 @@
+{# Nível de maturidade e matriz de KPAs do MDM.
+   Use: {% with matriz = ..., titulo_matriz = "..." %}{% include "_matriz_kpas.html" %}{% endwith %} #}
+{% if matriz %}
+<div class="cartao" style="border-top: 4px solid {{ COR_NIVEL_MATRIZ[matriz.nivel] }};">
+  <div class="cab">
+    <h2>Nível de maturidade MDM</h2>
+    <p>Escada de 5 níveis: o órgão sobe um degrau quando todas as KPAs (Áreas-Chave de Processo) daquele nível estão atendidas</p>
+  </div>
+  <div class="corpo">
+    <div class="nivel-matriz">
+      <div class="nivel-atual">
+        <b style="color: {{ COR_NIVEL_MATRIZ[matriz.nivel] if matriz.nivel > 2 else 'var(--azul)' }}">Nível {{ matriz.nivel }}</b>
+        <span>{{ matriz.nivel_nome }}</span>
+        <small>Nível do órgão = o menor entre os 6 elementos</small>
+      </div>
+      <div class="degraus" role="img" aria-label="Nível {{ matriz.nivel }} de 5">
+        {% for n in matriz.niveis %}
+          <div class="degrau {{ 'alcancado' if n.nivel <= matriz.nivel }}"
+               style="height: {{ 28 + n.nivel * 16 }}px; {% if n.nivel <= matriz.nivel %}background: {{ COR_NIVEL_MATRIZ[n.nivel] }}; color: {{ '#fff' if n.nivel != 2 else 'var(--texto)' }};{% endif %}"
+               title="{{ n.pergunta }}">
+            <b>{{ n.nivel }}</b><span>{{ n.nome }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <h3 style="font-size: 15px; margin: 22px 0 10px;">Nível por elemento</h3>
+    <div class="perfil-elementos">
+      {% for e in matriz.elementos %}
+        <div class="linha-perfil">
+          <span class="nome-el"><b>{{ e.sigla }}</b> {{ e.nome }}</span>
+          <span class="barra-el">
+            {% for n in range(1, 6) %}
+              <i style="background: {{ COR_NIVEL_MATRIZ[n] if n <= e.nivel else '#f1f5f9' }}"></i>
+            {% endfor %}
+          </span>
+          <span class="nivel-el">{{ e.nivel }} – {{ e.nivel_nome }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="cartao">
+  <div class="cab">
+    <h2>{{ titulo_matriz or "Matriz de KPAs do MDM" }}</h2>
+    <p>Cada KPA agrupa práticas do questionário. Leia da esquerda para a direita: cada coluna é um degrau.</p>
+  </div>
+  <div class="corpo">
+    <div class="legenda-situacao">
+      {% for sigla, s in SITUACOES_KPA.items() %}
+        <span><i style="background: {{ s.cor }}"></i>{{ s.nome }}{% if matriz.contagem[sigla] %} ({{ matriz.contagem[sigla] }}){% endif %}</span>
+      {% endfor %}
+    </div>
+    <div class="tabela-rolagem">
+      <table class="tabela matriz">
+        <thead>
+          <tr>
+            <th>Elemento</th>
+            {% for n in matriz.niveis if n.nivel >= 2 %}<th>Nível {{ n.nivel }} – {{ n.nome }}</th>{% endfor %}
+            <th class="centro">Nível</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in matriz.elementos %}
+            <tr>
+              <td><b>{{ e.sigla }}</b> – {{ e.nome }}</td>
+              {% for n in (2, 3, 4, 5) %}
+                <td class="{{ 'degrau-alcancado' if n <= e.nivel }}">
+                  {% for k in e.celulas[n] %}
+                    <div class="kpa" style="border-left-color: {{ k.cor }};"
+                         title="{{ k.situacao_nome }}{% if k.media is not none %} · média {{ k.media | nota }}, menor nota {{ k.menor }}{% endif %} · práticas {{ k.praticas | join(', ') }}">
+                      <b>{{ k.codigo }}</b> {{ k.nome }}
+                    </div>
+                  {% endfor %}
+                </td>
+              {% endfor %}
+              <td class="centro"><span class="selo" style="background: {{ COR_NIVEL_MATRIZ[e.nivel] }}; color: {{ '#fff' if e.nivel >= 3 else 'var(--texto)' }}">{{ e.nivel }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="pequeno cinza" style="margin: 10px 0 0;">
+      Regras: <b>Atendida</b> = média das práticas ≥ 4,0 e nenhuma prática abaixo de 3;
+      <b>Institucionalizada</b> = média ≥ 4,5 e nenhuma abaixo de 4; <b>Parcial</b> = média de 3,0 a 3,9 ou alguma prática em 1 ou 2.
+      Notas 0 ("Não se aplica") não entram no cálculo. Para o nível 5, as KPAs dos níveis 2 a 4 precisam estar institucionalizadas.
+    </p>
+  </div>
+</div>
+{% endif %}

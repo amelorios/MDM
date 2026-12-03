@@ -46,6 +46,75 @@
   </div>
 </div>
 
+{# Nível de maturidade e matriz de KPAs #}
+{% include "_matriz_kpas.html" %}
+
+{% if matriz %}
+<div class="cartao">
+  <div class="cab">
+    <h2>Próximo degrau: por onde começar o Plano de Ação</h2>
+    {% if matriz.nivel < 5 %}
+      <p>KPAs que faltam para o órgão passar do nível {{ matriz.nivel }} ({{ matriz.nivel_nome }}) para o nível {{ matriz.nivel + 1 }}</p>
+    {% endif %}
+  </div>
+  <div class="corpo">
+    {% if matriz.proximo_degrau %}
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>KPA</th><th>O que precisa ser verdade</th><th class="centro">Média</th><th class="centro">Menor nota</th><th>Situação</th></tr></thead>
+          <tbody>
+            {% for k in matriz.proximo_degrau %}
+              <tr>
+                <td><b>{{ k.codigo }}</b> {{ k.nome }}<br><span class="pequeno cinza">Práticas {{ k.praticas | join(", ") }}</span></td>
+                <td class="pequeno">{{ k.meta }}</td>
+                <td class="centro">{{ k.media | nota if k.media is not none else "—" }}</td>
+                <td class="centro">{{ k.menor if k.menor is not none else "—" }}</td>
+                <td><span class="selo" style="background: {{ k.cor }}">{{ k.situacao_nome }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="pequeno cinza" style="margin: 10px 0 0;">Priorize estas KPAs no Plano de Ação (5W2H). Notas baixas em KPAs de níveis mais altos podem esperar: primeiro consolide o degrau atual.</p>
+    {% else %}
+      <p>O órgão está no nível máximo. Mantenha as práticas institucionalizadas e siga revendo o modelo a cada ciclo.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="cartao">
+  <div class="cab cab-linha">
+    <div>
+      <h2>Situação de cada KPA</h2>
+      <p>As {{ matriz.kpas | length }} KPAs, com a média e a menor nota das práticas que as compõem</p>
+    </div>
+  </div>
+  <div class="corpo">
+    <details class="dim-praticas kpas-detalhe">
+      <summary><strong>Ver a tabela completa de KPAs</strong></summary>
+      <div class="conteudo tabela-rolagem">
+        <table class="tabela">
+          <thead><tr><th>KPA</th><th>Nível</th><th>Práticas</th><th class="centro">Média</th><th class="centro">Menor nota</th><th>Situação</th><th>Base normativa</th></tr></thead>
+          <tbody>
+            {% for k in matriz.kpas | sort(attribute="nivel") %}
+              <tr>
+                <td><b>{{ k.codigo }}</b> {{ k.nome }}</td>
+                <td>{{ k.nivel }}</td>
+                <td class="pequeno">{{ k.praticas | join(", ") }}</td>
+                <td class="centro">{{ k.media | nota if k.media is not none else "—" }}</td>
+                <td class="centro">{{ k.menor if k.menor is not none else "—" }}</td>
+                <td><span class="selo" style="background: {{ k.cor }}">{{ k.situacao_nome }}</span></td>
+                <td class="pequeno cinza">{{ k.base_normativa }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</div>
+{% endif %}
+
 {# Evolução do órgão #}
 <div class="cartao">
   <div class="cab">
