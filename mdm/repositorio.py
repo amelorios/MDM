@@ -5,7 +5,7 @@ No sistema original os dados ficam num banco MySQL. Aqui cada tabela é
 um arquivo .json dentro da pasta "dados/":
 
   Tabelas fixas (o conteúdo do questionário):
-    dimensoes.json, criterios.json, praticas.json, orgaos.json
+    dimensoes.json, criterios.json, praticas.json, orgaos.json, kpas.json
 
   Tabelas que o sistema preenche (criadas na primeira gravação):
     avaliacoes.json               -> nota de cada prática, por usuário
@@ -31,7 +31,7 @@ PASTA_DADOS = Path(os.environ.get("MDM_PASTA_DADOS") or PASTA_DADOS_PADRAO)
 # Funções auxiliares para ler e gravar os arquivos JSON
 # ---------------------------------------------------------------------
 
-TABELAS_FIXAS = {"dimensoes", "criterios", "praticas", "orgaos", "niveis_maturidade", "diagnosticos"}
+TABELAS_FIXAS = {"dimensoes", "criterios", "praticas", "orgaos", "niveis_maturidade", "diagnosticos", "kpas"}
 
 
 def ler_tabela(nome):

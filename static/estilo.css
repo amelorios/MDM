@@ -193,6 +193,32 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
 .so-impressao { display: none; }
 
 /* Celular */
+/* Nível de maturidade e matriz de KPAs */
+.nivel-matriz { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.nivel-atual { display: flex; flex-direction: column; gap: 2px; min-width: 200px; }
+.nivel-atual b { font-size: 40px; line-height: 1.1; }
+.nivel-atual span { font-size: 20px; font-weight: 700; }
+.nivel-atual small { color: var(--texto-3); font-size: 13px; }
+.degraus { display: flex; align-items: flex-end; gap: 6px; flex: 1; max-width: 560px; }
+.degrau { flex: 1; border-radius: 6px 6px 0 0; background: var(--fundo-2); color: var(--texto-4); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 6px 4px; text-align: center; }
+.degrau b { font-size: 16px; }
+.degrau span { font-size: 11px; font-weight: 600; }
+.perfil-elementos { display: grid; gap: 8px; }
+.linha-perfil { display: grid; grid-template-columns: minmax(200px, 2fr) minmax(140px, 1.2fr) 140px; align-items: center; gap: 12px; font-size: 14px; }
+.barra-el { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.barra-el i { height: 14px; border-radius: 3px; }
+.nivel-el { font-weight: 600; }
+.legenda-situacao { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 12px; font-size: 13px; color: var(--texto-2); }
+.legenda-situacao span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-situacao i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.tabela.matriz td { vertical-align: top; min-width: 150px; }
+.tabela.matriz td:first-child { min-width: 170px; }
+.tabela.matriz td.degrau-alcancado { background: var(--azul-claro); }
+.kpa { border-left: 5px solid; background: #fff; border-radius: 4px; padding: 4px 7px; margin-bottom: 5px; font-size: 12.5px; line-height: 1.35; box-shadow: 0 0 0 1px var(--borda) inset; }
+@media (max-width: 760px) {
+  .linha-perfil { grid-template-columns: 1fr; gap: 4px; }
+}
+
 @media (max-width: 760px) {
   .grade-2, .grade-3, .grade-4, .ident, .lista-crit, .mini-dims { grid-template-columns: 1fr; }
   .grade-6, .niveis { grid-template-columns: repeat(3, 1fr); }
@@ -209,4 +235,10 @@ table.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
   main { padding: 0; }
   .cartao { box-shadow: none; break-inside: avoid; }
   details.dim-praticas > summary::after { content: ""; }
+  .tabela.matriz td, .tabela.matriz td:first-child { min-width: 0; padding: 4px; }
+  .tabela.matriz th { font-size: 10px; }
+  .kpa { font-size: 9.5px; padding: 2px 4px; margin-bottom: 3px; }
+  .tabela-rolagem { overflow: visible; }
+  .linha-perfil { grid-template-columns: 2fr 1.2fr 120px; }
+  .tabela.matriz td.degrau-alcancado, .degrau, .barra-el i, .kpa, .selo { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
