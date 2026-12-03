@@ -4,6 +4,23 @@ Conversão para Python do sistema **MDM (Modelo Distrital de Maturidade em Gover
 que estava em TypeScript no repositório `mdm-governanca`. O banco MySQL foi trocado por
 arquivos JSON na pasta `dados/`.
 
+## As telas
+
+O sistema tem as mesmas telas do original, no navegador:
+
+| Endereço | Tela | Era no original |
+|---|---|---|
+| `/` | Início: avaliação em andamento, consulta por órgão, tabela de diagnósticos | `Home.tsx` |
+| `/respondente` | Dados de quem responde (nome, e-mail, cargo, órgão, processo SEI) | `RespondentInfo.tsx` |
+| `/questionario` | Práticas de cada dimensão, nota de 0 a 5 e evidência (salva a cada clique) | `Questionnaire.tsx` |
+| `/resultados` | Resultado parcial, antes de finalizar | `Results.tsx` |
+| `/dashboard` | Evolução das minhas avaliações | `Dashboard.tsx` |
+| `/relatorio/<id>` | Relatório completo, com gráficos e versão para imprimir/PDF | `ReportView.tsx` |
+
+**Quem é o usuário?** O original usa o login da plataforma Manus. Aqui, cada navegador recebe
+um número guardado num cookie, e a pessoa continua a avaliação de onde parou no mesmo
+navegador. Não há senha: o controle de quem acessa é feito pelo Google Cloud (veja abaixo).
+
 ## Estrutura
 
 ```
@@ -19,11 +36,16 @@ MDM/
 │   ├── calculo.py              regras de cálculo          (era shared/mdm.ts)
 │   ├── repositorio.py          leitura/gravação dos JSON  (era server/db.ts)
 │   ├── resultado.py            resultado completo         (era server/mdm.ts)
-│   └── respondente.py          validação do respondente   (era RespondentInfo.tsx)
+│   ├── respondente.py          validação do respondente   (era RespondentInfo.tsx)
+│   ├── paginas.py              rotas das telas            (era client/src/pages/)
+│   ├── graficos.py             gráficos em SVG            (era a biblioteca recharts)
+│   └── usuario.py              identifica o navegador     (substitui o login OAuth)
+├── templates/                  HTML das telas
+├── static/estilo.css           visual das telas
 ├── questionario.py             questionário no terminal
-├── api.py                      API web com Flask          (era server/routers.ts)
+├── api.py                      inicia o sistema (telas + API) (era server/routers.ts)
 ├── scripts/importar_planilha.py atualiza os JSON a partir da planilha de avaliação
-└── tests/test_mdm.py           testes                     (era server/mdm.test.ts)
+└── tests/                      testes                     (era server/mdm.test.ts)
 ```
 
 Quando o sistema é usado, ele cria mais três arquivos em `dados/`: `avaliacoes.json`
@@ -41,10 +63,10 @@ python questionario.py
 pip install pytest
 python -m pytest
 
-# 3. Subir a API web
-pip install flask
+# 3. Abrir o sistema web (telas + API)
+pip install -r requirements.txt
 python api.py
-# abra http://localhost:5000/api/dimensoes
+# abra http://localhost:5000 no navegador
 ```
 
 ## Regras de cálculo
@@ -72,13 +94,14 @@ python api.py
 | POST | `/api/respondente` | grava os dados do respondente* |
 | POST | `/api/finalizar` | calcula e grava o resultado* |
 
-\* Rotas que precisam do cabeçalho `X-User-Id` (veja abaixo).
+\* Rotas do usuário: usam o cookie do navegador ou o cabeçalho `X-User-Id`.
 
 ## O que ficou diferente do original
 
-- **Login**: o original usa OAuth da plataforma Manus. Aqui o usuário vem do cabeçalho
-  `X-User-Id`, só para testes. Troque por um login de verdade antes de publicar.
-- **Telas React**: não foram convertidas. A `api.py` já devolve tudo o que as telas precisam.
+- **Login**: o original usa OAuth da plataforma Manus. Aqui cada navegador é um usuário
+  (cookie). Na API, também dá para informar o usuário pelo cabeçalho `X-User-Id`.
+- **Telas**: refeitas em HTML (Flask + Jinja), com o mesmo fluxo e visual do original.
+  A exportação para Excel não foi feita; o relatório pode ser salvo em PDF pelo botão Imprimir.
 - **Lista de práticas**: vem da planilha *Avaliação MDM SEEC 2026*, e não mais dos scripts
   do repositório (só 16 das 89 práticas antigas tinham o mesmo texto). São 90 práticas, com
   acentos e com a fórmula de cada indicador. O cálculo foi conferido com a planilha: dá
@@ -150,19 +173,23 @@ gcloud run deploy mdm-api --source . --region $REGIAO \
   --add-volume name=dados,type=cloud-storage,bucket=$BUCKET \
   --add-volume-mount volume=dados,mount-path=/mnt/dados
 
-# 6. Testar (o comando acima mostra a "Service URL")
+# 6. Testar pelo terminal (o comando acima mostra a "Service URL")
 URL=$(gcloud run services describe mdm-api --region $REGIAO --format="value(status.url)")
 curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" $URL/api/dimensoes
 ```
+
+Para **abrir as telas** com o acesso fechado, rode no Cloud Shell
+`gcloud run services proxy mdm-api --region $REGIAO --port 8080`, clique em
+**Visualização na Web → Visualizar na porta 8080** e use o sistema nessa aba.
 
 Por que essas opções:
 - **Bucket**: o disco do Cloud Run é apagado sempre que o serviço reinicia. Sem o bucket,
   as notas e os resultados se perderiam.
 - **`--max-instances 1`**: os dados são arquivos JSON, sem controle de gravações ao mesmo
   tempo. Com uma instância só, não há duas cópias do sistema gravando o mesmo arquivo.
-- **`--no-allow-unauthenticated`**: o login de verdade ainda não existe (a API confia no
-  cabeçalho `X-User-Id`). Assim, só quem tem permissão no projeto Google consegue acessar.
-  Só tire essa proteção depois de colocar um login.
+- **`--no-allow-unauthenticated`**: o sistema não tem senha própria. Assim, só quem tem
+  permissão no projeto Google consegue acessar. Se tirar essa proteção, qualquer pessoa com
+  o link poderá responder avaliações e ver todos os relatórios.
 
 ### Publicar sozinho a cada mudança no GitHub (opcional)
 

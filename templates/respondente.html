@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block titulo %}Dados do respondente - MDM{% endblock %}
+{% block largura %}estreito{% endblock %}
+{% block conteudo %}
+<div class="cartao">
+  <div class="cab faixa">
+    <h2>Informações do respondente</h2>
+    <p>Preencha seus dados antes de iniciar a avaliação de maturidade</p>
+  </div>
+  <div class="corpo" style="padding-top: 28px;">
+    <form method="post" novalidate>
+      <div class="grade-2">
+        <div class="campo">
+          <label class="rotulo" for="name">Nome completo *</label>
+          <input type="text" id="name" name="name" value="{{ dados.name }}" placeholder="Seu nome completo"
+                 class="{{ 'invalido' if erros.name }}" autocomplete="name">
+          {% if erros.name %}<p class="msg-erro">{{ erros.name }}</p>{% endif %}
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="email">E-mail *</label>
+          <input type="email" id="email" name="email" value="{{ dados.email }}" placeholder="seu.email@df.gov.br"
+                 class="{{ 'invalido' if erros.email }}" autocomplete="email">
+          {% if erros.email %}<p class="msg-erro">{{ erros.email }}</p>{% endif %}
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="cargo">Cargo/Função *</label>
+          <input type="text" id="cargo" name="cargo" value="{{ dados.cargo }}" placeholder="Seu cargo ou função"
+                 class="{{ 'invalido' if erros.cargo }}">
+          {% if erros.cargo %}<p class="msg-erro">{{ erros.cargo }}</p>{% endif %}
+        </div>
+        <div class="campo">
+          <label class="rotulo" for="orgao">Órgão *</label>
+          <select id="orgao" name="orgao" class="{{ 'invalido' if erros.orgao }}">
+            <option value="">Selecione um órgão</option>
+            {% for o in orgaos %}
+              <option value="{{ o.nome }}" {{ 'selected' if o.nome == dados.orgao }}>[{{ o.codigo }}] {{ o.sigla }} - {{ o.nome }}</option>
+            {% endfor %}
+          </select>
+          {% if erros.orgao %}<p class="msg-erro">{{ erros.orgao }}</p>{% endif %}
+        </div>
+      </div>
+      <div class="campo">
+        <label class="rotulo" for="processo_sei">Número do processo SEI *</label>
+        <input type="text" id="processo_sei" name="processo_sei" value="{{ dados.processo_sei }}"
+               placeholder="00000-00000000/0000-00" maxlength="22" inputmode="numeric"
+               class="{{ 'invalido' if erros.processo_sei }}">
+        {% if erros.processo_sei %}<p class="msg-erro">{{ erros.processo_sei }}</p>{% endif %}
+      </div>
+      <button class="botao" type="submit" style="width: 100%; padding: 12px;">
+        {{ "Continuar avaliação" if continuando else "Continuar para o questionário" }} →
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Máscara do SEI enquanto digita: 00480000017432026 71 -> 00480-00001743/2026-71
+  const campoSei = document.getElementById("processo_sei");
+  campoSei.addEventListener("input", () => {
+    const d = campoSei.value.replace(/\D/g, "").slice(0, 19);
+    let texto = d.slice(0, 5);
+    if (d.length > 5) texto += "-" + d.slice(5, 13);
+    if (d.length > 13) texto += "/" + d.slice(13, 17);
+    if (d.length > 17) texto += "-" + d.slice(17, 19);
+    campoSei.value = texto;
+  });
+</script>
+{% endblock %}

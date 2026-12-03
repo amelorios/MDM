@@ -1,0 +1,9 @@
+{# Tabela de equivalências de diagnóstico. Use: {% include "_equivalencias.html" %} #}
+<div class="grade-4">
+  {% for nome, faixa in [("Otimizado", "4,0 ≤ nMDM ≤ 5,0"), ("Sustentado", "3,0 ≤ nMDM < 4,0"), ("Básico", "2,0 ≤ nMDM < 3,0"), ("Limitado", "nMDM < 2,0")] %}
+    <div class="faixa-diag {{ nome }} {{ 'atual' if diagnostico_atual == nome }}">
+      <strong>{{ nome }}</strong>
+      <span>{{ faixa }}</span>
+    </div>
+  {% endfor %}
+</div>

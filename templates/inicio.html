@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+{# Aviso de avaliação em andamento #}
+{% if pendente %}
+<div class="pendente">
+  <div class="icone">!</div>
+  <div style="flex: 1;">
+    <h3>Avaliação em andamento</h3>
+    <p>Você tem uma avaliação com <strong>{{ pendente.respondidas }}</strong> de <strong>{{ pendente.total_praticas }}</strong>
+       práticas respondidas ({{ pendente.percentual }}% concluído).</p>
+    <p class="pequeno cinza" style="margin-bottom: 16px;">Última atualização: {{ pendente.ultima_alteracao | data_hora }}</p>
+    <div class="acoes">
+      <a class="botao ambar" href="{{ url_for('paginas.respondente') }}">▶ Retomar avaliação</a>
+      <form method="post" action="{{ url_for('paginas.descartar') }}"
+            onsubmit="return confirm('Você tem uma avaliação em andamento. Deseja descartar e iniciar uma nova?');">
+        <button class="botao contorno" type="submit">Descartar e iniciar nova</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<section class="destaque">
+  <h1>Avalie a Maturidade em Governança Pública</h1>
+  <p>Uma ferramenta estruturada para diagnóstico e acompanhamento da evolução da maturidade em governança pública.</p>
+  {% if not pendente %}
+    <a class="botao grande" href="{{ url_for('paginas.respondente') }}">⚡ Começar avaliação</a>
+  {% endif %}
+</section>
+
+{# Consulta de avaliações por órgão #}
+<div class="cartao" id="consulta">
+  <div class="cab faixa">
+    <h2>🔎 Consultar avaliações anteriores</h2>
+    <p>Busque avaliações de maturidade realizadas por órgão do GDF</p>
+  </div>
+  <div class="corpo">
+    <form class="linha-busca" method="get" action="{{ url_for('paginas.inicio') }}#consulta">
+      <select name="orgao" aria-label="Órgão" required>
+        <option value="">Selecione um órgão para consultar</option>
+        {% for o in orgaos %}
+          <option value="{{ o.nome }}" {{ 'selected' if o.nome == orgao_buscado }}>[{{ o.codigo }}] {{ o.sigla }} - {{ o.nome }}</option>
+        {% endfor %}
+      </select>
+      <button class="botao indigo" type="submit">Buscar</button>
+    </form>
+
+    {% if orgao_buscado %}
+      <div style="margin-top: 24px;">
+      {% if encontrados %}
+        <p class="pequeno cinza">{{ encontrados | length }} avaliação(ões) encontrada(s) para <strong>{{ orgao_buscado }}</strong></p>
+        {% for r in encontrados %}
+          <div class="item-resultado">
+            <div class="item-topo">
+              <div>
+                <strong>{{ r.respondent_name or "Respondente" }}</strong>
+                <div class="pequeno cinza">{{ r.orgao }} | {{ r.created_at | data }}</div>
+                <div class="pequeno cinza">{{ r.praticas_respondidas }}/{{ r.total_praticas }} práticas respondidas</div>
+              </div>
+              <div class="acoes" style="align-items: center;">
+                <div class="nota"><b>{{ r.nota_final | nota }}</b><small>Nota MDM</small></div>
+                <span class="selo" style="background: {{ r.diagnostico | cor }}">{{ r.diagnostico }}</span>
+              </div>
+            </div>
+            {% if r.resultados_por_dimensao %}
+              <div class="mini-dims">
+                {% for nome, v in r.resultados_por_dimensao.items() %}
+                  <div><span class="cinza">{{ nome }}</span><b style="color: {{ v.diagnostico | cor }}">{{ v.nota | nota }} - {{ v.diagnostico }}</b></div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <div style="text-align: right; margin-top: 12px;">
+              <a class="botao contorno pequeno" href="{{ url_for('paginas.relatorio', resultado_id=r.id) }}">👁 Ver relatório completo</a>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="vazio">
+          <p style="font-size: 17px; font-weight: 600; margin: 0 0 4px;">Nenhuma avaliação encontrada</p>
+          <p class="pequeno" style="margin: 0;">Não há avaliações finalizadas para o órgão selecionado.</p>
+        </div>
+      {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{# Recursos #}
+<div class="grade-4" style="margin: 40px 0;">
+  {% for icone, fundo, titulo, texto in [
+      ("✔", "#dbeafe", "Questionário estruturado", "Avaliação organizada por dimensões, critérios e práticas com escala de 0 a 5 níveis de maturidade."),
+      ("Σ", "#dcfce7", "Cálculos automáticos", "Cálculo automático de médias por critério, dimensão e nota final MDM com diagnóstico estruturado."),
+      ("📈", "#f3e8ff", "Dashboard", "Visualizações gráficas de resultados por dimensão e acompanhamento da evolução temporal."),
+      ("🖨", "#ffedd5", "Relatórios para imprimir", "Relatório completo de cada avaliação, pronto para imprimir ou salvar em PDF pelo navegador.")] %}
+    <div class="cartao recurso" style="margin: 0;">
+      <div class="corpo" style="padding-top: 20px;">
+        <div class="icone" style="background: {{ fundo }}">{{ icone }}</div>
+        <h3>{{ titulo }}</h3>
+        <p>{{ texto }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="cartao">
+  <div class="cab">
+    <h2>Tabela de equivalências de diagnóstico</h2>
+    <p>Classificação de maturidade baseada na nota final da avaliação</p>
+  </div>
+  <div class="corpo">{% include "_equivalencias.html" %}</div>
+</div>
+
+{% if not pendente %}
+<div class="chamada">
+  <h3>Pronto para começar?</h3>
+  <p>Inicie sua avaliação de maturidade agora e obtenha um diagnóstico da governança do seu órgão.</p>
+  <a class="botao grande" href="{{ url_for('paginas.respondente') }}">Iniciar avaliação</a>
+</div>
+{% endif %}
+{% endblock %}

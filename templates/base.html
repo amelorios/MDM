@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}MDM - Governança Pública{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="{{ url_for('paginas.inicio') }}">
+        <span class="logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        </span>
+        <strong>MDM - Governança Pública</strong>
+      </a>
+      {% set atual = request.endpoint %}
+      <nav class="menu">
+        <a href="{{ url_for('paginas.inicio') }}" class="{{ 'ativo' if atual == 'paginas.inicio' }}">Início</a>
+        <a href="{{ url_for('paginas.questionario') }}" class="{{ 'ativo' if atual in ('paginas.questionario', 'paginas.respondente') }}">Avaliação</a>
+        <a href="{{ url_for('paginas.resultados') }}" class="{{ 'ativo' if atual == 'paginas.resultados' }}">Resultado parcial</a>
+        <a href="{{ url_for('paginas.dashboard') }}" class="{{ 'ativo' if atual == 'paginas.dashboard' }}">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container {% block largura %}{% endblock %}">
+      {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+        <div class="aviso {{ categoria }}">{{ mensagem }}</div>
+      {% endfor %}
+      {% block conteudo %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">2026 MDM - Modelo Distrital de Maturidade em Governança. Todos os direitos reservados.</div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

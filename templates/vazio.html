@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block largura %}estreito{% endblock %}
+{% block conteudo %}
+<div class="cartao" style="max-width: 520px; margin: 40px auto;">
+  <div class="cab"><h2>{{ titulo }}</h2></div>
+  <div class="corpo">
+    <p class="cinza">{{ texto }}</p>
+    <a class="botao" href="{{ url_for('paginas.questionario') }}">Ir para a avaliação</a>
+  </div>
+</div>
+{% endblock %}

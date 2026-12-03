@@ -1,32 +1,62 @@
 """
-API web do MDM (equivale a server/routers.ts).
+Sistema web do MDM: telas + API (equivale a server/routers.ts e client/).
 
 Como usar:
-    pip install flask
+    pip install -r requirements.txt
     python api.py
-Depois abra http://localhost:5000/api/dimensoes no navegador.
+Depois abra http://localhost:5000 no navegador.
 
-O sistema original usa login OAuth (Manus). Aqui, para simplificar, as
-rotas "protegidas" pegam o usuário do cabeçalho HTTP "X-User-Id".
-Antes de colocar em produção, troque isso por um login de verdade.
+O sistema original usa login OAuth (Manus). Aqui, cada navegador recebe
+um número de usuário guardado num cookie (veja mdm/usuario.py). Nas rotas
+da API também dá para informar o usuário pelo cabeçalho HTTP "X-User-Id".
 """
+
+import os
+import secrets
+from datetime import timedelta
 
 from flask import Flask, abort, jsonify, request
 
 from mdm import repositorio
+from mdm.paginas import paginas
 from mdm.respondente import validar_respondente
 from mdm.resultado import calcular_resultado_do_usuario, finalizar_avaliacao
+from mdm.usuario import usuario_atual
+
+
+def chave_secreta():
+    """
+    Chave que assina o cookie da sessão. Vem da variável de ambiente
+    SECRET_KEY ou, se ela não existir, de um arquivo na pasta de dados
+    (criado na primeira vez). Assim a chave não muda quando o Cloud Run
+    reinicia, e ninguém perde a avaliação em andamento.
+    """
+    if os.environ.get("SECRET_KEY"):
+        return os.environ["SECRET_KEY"]
+    arquivo = repositorio.PASTA_DADOS / ".chave_secreta"
+    if not arquivo.exists():
+        repositorio.PASTA_DADOS.mkdir(parents=True, exist_ok=True)
+        arquivo.write_text(secrets.token_hex(32), encoding="utf-8")
+    return arquivo.read_text(encoding="utf-8").strip()
+
 
 app = Flask(__name__)
 app.json.ensure_ascii = False  # mostra acentos normalmente
+app.secret_key = chave_secreta()
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=31)
+app.register_blueprint(paginas)  # as telas (mdm/paginas.py)
 
 
 def usuario_logado():
-    """Lê o id do usuário do cabeçalho X-User-Id (401 se faltar)."""
+    """Usuário do cabeçalho X-User-Id, se vier; senão, o do cookie do navegador."""
     valor = request.headers.get("X-User-Id", "")
-    if not valor.isdigit():
-        abort(401, "Informe o cabeçalho X-User-Id")
-    return int(valor)
+    if valor:
+        if not valor.isdigit():
+            abort(401, "X-User-Id precisa ser um número")
+        return int(valor)
+    return usuario_atual()
 
 
 # ---------------- Rotas públicas ----------------

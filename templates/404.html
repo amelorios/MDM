@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block largura %}estreito{% endblock %}
+{% block conteudo %}
+<div class="cartao" style="max-width: 520px; margin: 40px auto; text-align: center;">
+  <div class="corpo" style="padding-top: 32px;">
+    <p style="font-size: 54px; font-weight: 800; color: var(--texto-4); margin: 0;">404</p>
+    <h2 style="margin-bottom: 8px;">Página não encontrada</h2>
+    <p class="cinza">A página ou o relatório que você procurou não existe.</p>
+    <a class="botao" href="{{ url_for('paginas.inicio') }}">Voltar para o início</a>
+  </div>
+</div>
+{% endblock %}

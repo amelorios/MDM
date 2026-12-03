@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% block titulo %}Avaliação de maturidade - MDM{% endblock %}
+{% block largura %}estreito{% endblock %}
+{% block conteudo %}
+{% set respondidas = avaliacoes | length %}
+
+<div style="margin-bottom: 24px;">
+  <h1 style="font-size: 30px; margin-bottom: 6px;">Avaliação de maturidade</h1>
+  <p class="cinza" style="margin: 0;">
+    Dimensão {{ indice + 1 }} de {{ dimensoes | length }}
+    <span style="color: var(--azul); font-weight: 600; margin-left: 10px;">
+      (<span id="contador">{{ respondidas }}</span> de {{ total_praticas }} práticas respondidas)
+    </span>
+  </p>
+  <p style="color: var(--indigo); font-weight: 600; font-size: 14px; margin: 4px 0 0;">
+    Órgão: {{ respondente.orgao }}
+    <a href="{{ url_for('paginas.respondente') }}" class="pequeno" style="font-weight: 400; margin-left: 8px;">alterar dados</a>
+  </p>
+</div>
+
+<div class="cartao">
+  <div class="corpo" style="padding-top: 20px;">
+    <div class="progresso"><div id="barra" style="width: {{ (respondidas / total_praticas * 100) | round(1) }}%"></div></div>
+    <p class="pequeno cinza" style="margin: 8px 0 0;"><span id="percentual">{{ (respondidas / total_praticas * 100) | round | int }}</span>% concluído</p>
+    <nav class="abas-dim">
+      {% for d in dimensoes %}
+        <a href="{{ url_for('paginas.questionario', d=loop.index0) }}" class="{{ 'ativo' if loop.index0 == indice }}">{{ d.nome }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
+<div class="cartao">
+  <div class="cab">
+    <h2 style="font-size: 24px;">{{ dimensao.nome }}</h2>
+    <p>Avalie as práticas desta dimensão selecionando o nível de maturidade. Cada resposta é salva na hora.</p>
+  </div>
+  <div class="corpo">
+    {% for criterio in criterios %}
+      <h3 class="criterio-titulo">{{ criterio.nome }}</h3>
+      {% for p in criterio.praticas %}
+        {% set av = avaliacoes.get(p.id) %}
+        <div class="pratica {{ 'respondida' if av }}" data-pratica="{{ p.id }}" data-nivel="{{ av.nivel if av else '' }}">
+          <div class="pratica-cab">
+            <h4>{{ p.nome }}</h4>
+            <span class="estado-salvo"></span>
+            {% if p.nivel_descricoes %}
+              <button type="button" class="botao contorno pequeno js-detalhes">ⓘ Detalhes</button>
+            {% endif %}
+          </div>
+
+          {% if p.nivel_descricoes %}
+            <div class="detalhes-niveis" hidden>
+              <p><strong>Descrição dos níveis de maturidade</strong></p>
+              {% for n in NIVEIS %}
+                {% set texto = p.nivel_descricoes.get(n.nivel | string) or p.nivel_descricoes.get(n.nivel) %}
+                {% if texto %}<p><b>{{ n.nivel }} - {{ n.descricao }}:</b> {{ texto }}</p>{% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="niveis">
+            {% for n in NIVEIS %}
+              <button type="button" class="nivel {{ 'sel' if av and av.nivel == n.nivel }}" data-n="{{ n.nivel }}">
+                <b>{{ n.nivel }}</b><small>{{ n.descricao }}</small>
+              </button>
+            {% endfor %}
+          </div>
+
+          <div class="evidencia" {{ 'hidden' if not av }}>
+            <label class="rotulo" for="ev-{{ p.id }}">Referência de evidência (opcional)</label>
+            <textarea id="ev-{{ p.id }}" rows="3"
+              placeholder="Indique a referência, documento ou evidência que comprova o nível selecionado...">{{ av.evidencia or '' if av }}</textarea>
+          </div>
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
+
+<div class="navegacao">
+  {% if indice > 0 %}
+    <a class="botao contorno" href="{{ url_for('paginas.questionario', d=indice - 1) }}">‹ Anterior</a>
+  {% else %}
+    <span class="botao contorno" style="visibility: hidden;">‹ Anterior</span>
+  {% endif %}
+
+  {% if indice == dimensoes | length - 1 %}
+    <form method="post" action="{{ url_for('paginas.finalizar') }}" id="form-finalizar">
+      <button class="botao verde" type="submit" id="botao-finalizar" {{ 'disabled' if respondidas == 0 }}>💾 Finalizar avaliação</button>
+    </form>
+  {% else %}
+    <a class="botao" href="{{ url_for('paginas.questionario', d=indice + 1) }}">Próximo ›</a>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const TOTAL = {{ total_praticas }};
+  let respondidas = {{ avaliacoes | length }};
+
+  // Envia a nota (e a evidência) para o servidor
+  async function salvar(cartao) {
+    const estado = cartao.querySelector(".estado-salvo");
+    const corpo = {
+      pratica_id: Number(cartao.dataset.pratica),
+      nivel: Number(cartao.dataset.nivel),
+      evidencia: cartao.querySelector("textarea").value,
+    };
+    estado.className = "estado-salvo";
+    estado.textContent = "Salvando...";
+    try {
+      const resposta = await fetch("{{ url_for('salvar_avaliacao') }}", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(corpo),
+      });
+      if (!resposta.ok) throw new Error();
+      estado.textContent = "✓ Salvo";
+    } catch (erro) {
+      estado.className = "estado-salvo erro";
+      estado.textContent = "Erro ao salvar. Tente de novo.";
+    }
+  }
+
+  function atualizarProgresso() {
+    const pct = respondidas / TOTAL * 100;
+    document.getElementById("contador").textContent = respondidas;
+    document.getElementById("barra").style.width = pct + "%";
+    document.getElementById("percentual").textContent = Math.round(pct);
+    const finalizar = document.getElementById("botao-finalizar");
+    if (finalizar) finalizar.disabled = respondidas === 0;
+  }
+
+  document.querySelectorAll(".pratica").forEach((cartao) => {
+    // Clique num nível (0 a 5)
+    cartao.querySelectorAll(".nivel").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        if (cartao.dataset.nivel === "") { respondidas++; atualizarProgresso(); }
+        cartao.dataset.nivel = botao.dataset.n;
+        cartao.querySelectorAll(".nivel").forEach((b) => b.classList.toggle("sel", b === botao));
+        cartao.classList.add("respondida");
+        cartao.querySelector(".evidencia").hidden = false;
+        salvar(cartao);
+      });
+    });
+    // Evidência: salva quando o campo perde o foco
+    const texto = cartao.querySelector("textarea");
+    let original = texto.value;
+    texto.addEventListener("blur", () => {
+      if (cartao.dataset.nivel !== "" && texto.value !== original) {
+        original = texto.value;
+        salvar(cartao);
+      }
+    });
+    // Botão "Detalhes" (descrição dos níveis)
+    const detalhes = cartao.querySelector(".js-detalhes");
+    if (detalhes) {
+      detalhes.addEventListener("click", () => {
+        const painel = cartao.querySelector(".detalhes-niveis");
+        painel.hidden = !painel.hidden;
+        detalhes.textContent = painel.hidden ? "ⓘ Detalhes" : "✕ Ocultar";
+      });
+    }
+  });
+
+  // Antes de finalizar, avisa se ainda há práticas sem resposta
+  const formFinalizar = document.getElementById("form-finalizar");
+  if (formFinalizar) {
+    formFinalizar.addEventListener("submit", (evento) => {
+      const faltam = TOTAL - respondidas;
+      const msg = faltam > 0
+        ? `Ainda há ${faltam} prática(s) sem resposta, que ficarão fora do cálculo. Deseja finalizar mesmo assim?`
+        : "Deseja finalizar a avaliação? Depois de finalizada, ela vai para o relatório.";
+      if (!confirm(msg)) evento.preventDefault();
+    });
+  }
+</script>
+{% endblock %}

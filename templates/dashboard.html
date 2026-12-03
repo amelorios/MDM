@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block titulo %}Dashboard - MDM{% endblock %}
+{% block conteudo %}
+{% set primeiro, ultimo = resultados[0], resultados[-1] %}
+
+<div class="cab-linha" style="margin-bottom: 24px;">
+  <h1 style="font-size: 30px;">Dashboard de evolução</h1>
+  <a class="botao contorno" href="{{ url_for('paginas.inicio') }}">← Voltar</a>
+</div>
+
+<div class="grade-4" style="margin-bottom: 24px;">
+  <div class="cartao" style="margin: 0;"><div class="cab"><p>Total de avaliações</p></div><div class="corpo"><b style="font-size: 30px; color: var(--azul);">{{ resultados | length }}</b></div></div>
+  <div class="cartao" style="margin: 0;"><div class="cab"><p>Última nota</p></div><div class="corpo"><b style="font-size: 30px;">{{ ultimo.nota_final | nota }}</b></div></div>
+  <div class="cartao" style="margin: 0;"><div class="cab"><p>Primeira nota</p></div><div class="corpo"><b style="font-size: 30px;">{{ primeiro.nota_final | nota }}</b></div></div>
+  <div class="cartao" style="margin: 0;"><div class="cab"><p>Evolução</p></div><div class="corpo"><b style="font-size: 30px; color: {{ '#16a34a' if evolucao >= 0 else '#dc2626' }};">{{ '+' if evolucao >= 0 }}{{ evolucao | nota }}</b></div></div>
+</div>
+
+<div class="cartao">
+  <div class="cab"><h2>Evolução temporal da nota final</h2><p>Acompanhamento da nota MDM ao longo do tempo</p></div>
+  <div class="corpo">{{ grafico }}</div>
+</div>
+
+<div class="cartao">
+  <div class="cab"><h2>Histórico de avaliações</h2></div>
+  <div class="corpo tabela-rolagem">
+    <table class="tabela">
+      <thead><tr><th>Data</th><th>Órgão</th><th>Nota final</th><th>Diagnóstico</th><th>Práticas respondidas</th><th></th></tr></thead>
+      <tbody>
+        {% for r in resultados | reverse %}
+          <tr>
+            <td>{{ r.created_at | data }}</td>
+            <td>{{ r.orgao }}</td>
+            <td><b>{{ r.nota_final | nota }}</b></td>
+            <td><span class="selo" style="background: {{ r.diagnostico | cor }}">{{ r.diagnostico }}</span></td>
+            <td>{{ r.praticas_respondidas }}/{{ r.total_praticas }}</td>
+            <td><a href="{{ url_for('paginas.relatorio', resultado_id=r.id) }}">Ver relatório</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -6,3 +6,4 @@ __pycache__/
 dados/avaliacoes.json
 dados/resultados.json
 dados/respondentes_pendentes.json
+dados/.chave_secreta

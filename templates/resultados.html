@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado parcial - MDM{% endblock %}
+{% block conteudo %}
+{% set cor_final = r.diagnostico | cor %}
+
+<div class="cab-linha" style="margin-bottom: 24px;">
+  <div>
+    <h1 style="font-size: 30px;">Resultado parcial da avaliação</h1>
+    <p class="cinza" style="margin: 4px 0 0;">Calculado com as respostas dadas até agora. A avaliação ainda não foi finalizada.</p>
+  </div>
+  <a class="botao contorno" href="{{ url_for('paginas.inicio') }}">← Voltar</a>
+</div>
+
+<div class="cartao" style="border-top: 4px solid {{ cor_final }};">
+  <div class="cab"><h2>Diagnóstico</h2></div>
+  <div class="corpo">
+    <div class="grade-3">
+      <div class="numero-grande"><b style="color: {{ cor_final }}">{{ r.nota_final | nota }}</b><span>Nota MDM</span></div>
+      <div class="numero-grande"><b style="color: {{ cor_final }}; font-size: 38px;">{{ r.diagnostico }}</b><span>Classificação</span></div>
+      <div class="numero-grande"><b style="color: var(--azul)">{{ r.percentual_conclusao | round | int }}%</b><span>Concluído ({{ r.praticas_respondidas }} de {{ r.total_praticas }})</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="grade-2">
+  <div class="cartao">
+    <div class="cab"><h2>Notas por dimensão</h2><p>Comparação de notas entre as dimensões</p></div>
+    <div class="corpo">{{ grafico }}</div>
+  </div>
+  <div class="cartao">
+    <div class="cab"><h2>Distribuição de notas</h2><p>Quantidade de práticas em cada nível</p></div>
+    <div class="corpo">
+      {% set maior = (distribuicao.values() | max) if distribuicao else 1 %}
+      {% for n in NIVEIS %}
+        {% set qtd = distribuicao.get(n.nivel, 0) %}
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <span style="width: 130px; font-size: 13px;"><b>{{ n.nivel }}</b> - {{ n.descricao }}</span>
+          <div style="flex: 1; background: var(--fundo-2); border-radius: 6px; height: 22px;">
+            <div style="width: {{ (qtd / maior * 100) | round(1) }}%; background: {{ COR_NIVEL[n.nivel] }}; height: 100%; border-radius: 6px;"></div>
+          </div>
+          <b style="width: 28px; text-align: right;">{{ qtd }}</b>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="cartao">
+  <div class="cab"><h2>Detalhes por dimensão</h2></div>
+  <div class="corpo">
+    {% for d in r.dimensoes %}
+      <div class="dim-bloco">
+        <div class="cab-linha">
+          <h3 style="font-size: 16px;">{{ d.dimensao_nome }}</h3>
+          <div class="nota-dim" style="color: {{ d.diagnostico | cor }}">
+            <b>{{ d.nota | nota }}</b><span class="pequeno" style="font-weight: 600;">{{ d.diagnostico }}</span>
+          </div>
+        </div>
+        <div class="lista-crit">
+          {% for c in d.criterios %}
+            <div><span>{{ c.criterio_nome }}</span><b>{{ c.nota | nota }}</b></div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="acoes">
+  <a class="botao" href="{{ url_for('paginas.questionario') }}">Continuar respondendo</a>
+  <a class="botao roxo" href="{{ url_for('paginas.dashboard') }}">📈 Ver dashboard</a>
+</div>
+{% endblock %}

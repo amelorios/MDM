@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block titulo %}Relatório MDM - {{ r.orgao }}{% endblock %}
+{% block conteudo %}
+{% set cor_final = r.diagnostico | cor %}
+
+<div class="cab-linha nao-imprimir" style="margin-bottom: 28px;">
+  <div>
+    <h1 style="font-size: 30px;">Relatório de avaliação MDM</h1>
+    <p class="cinza" style="margin: 4px 0 0;">📅 {{ r.created_at | data_hora }}</p>
+  </div>
+  <div class="acoes">
+    <button class="botao contorno" onclick="window.print()">🖨 Imprimir</button>
+    <a class="botao contorno" href="{{ url_for('paginas.inicio') }}">← Voltar</a>
+  </div>
+</div>
+
+<div class="so-impressao" style="text-align: center; margin-bottom: 18px;">
+  <h1 style="font-size: 20px;">Relatório de Avaliação MDM - Governança Pública</h1>
+  <p class="cinza">Gerado em {{ r.created_at | data_hora }}</p>
+</div>
+
+{# Identificação #}
+<div class="cartao">
+  <div class="cab faixa"><h2>👤 Identificação do respondente</h2></div>
+  <div class="corpo">
+    <div class="ident">
+      <div><small>Nome</small><b>{{ r.respondent_name or "Não informado" }}</b></div>
+      <div><small>E-mail</small><b>{{ r.respondent_email or "Não informado" }}</b></div>
+      <div><small>Cargo</small><b>{{ r.respondent_cargo or "Não informado" }}</b></div>
+      <div><small>Órgão</small><b>{{ r.orgao or "Não informado" }}</b></div>
+      {% if r.processo_sei %}<div><small>Processo SEI</small><b>{{ r.processo_sei }}</b></div>{% endif %}
+    </div>
+  </div>
+</div>
+
+{# Diagnóstico final #}
+<div class="cartao" style="border-top: 4px solid {{ cor_final }};">
+  <div class="cab"><h2>Diagnóstico final</h2></div>
+  <div class="corpo">
+    <div class="grade-3">
+      <div class="numero-grande"><b style="color: {{ cor_final }}">{{ r.nota_final | nota }}</b><span>Nota final MDM</span></div>
+      <div class="numero-grande"><b style="color: {{ cor_final }}; font-size: 38px;">{{ r.diagnostico }}</b><span>Classificação</span></div>
+      <div class="numero-grande"><b style="color: var(--azul)">{{ r.percentual_conclusao | round | int }}%</b><span>Avaliação concluída</span></div>
+    </div>
+    <p class="pequeno cinza" style="text-align: center; margin: 16px 0 0;">{{ r.praticas_respondidas }} de {{ r.total_praticas }} práticas respondidas</p>
+  </div>
+</div>
+
+{# Evolução do órgão #}
+<div class="cartao">
+  <div class="cab">
+    <h2>Evolução temporal do órgão</h2>
+    <p>Histórico de notas finais de todas as avaliações do órgão até esta data</p>
+  </div>
+  <div class="corpo">
+    {{ grafico_historico }}
+    {% set primeira, ultima = historico[0], historico[-1] %}
+    <div class="pequeno" style="margin-top: 12px; color: var(--texto-2);">
+      <p style="margin: 2px 0;">Total de avaliações: <strong>{{ historico | length }}</strong></p>
+      <p style="margin: 2px 0;">Primeira avaliação: <strong>{{ primeira.created_at | data }}</strong> (nota {{ primeira.nota_final | nota }})</p>
+      <p style="margin: 2px 0;">Última avaliação: <strong>{{ ultima.created_at | data }}</strong> (nota {{ ultima.nota_final | nota }})</p>
+      {% if historico | length > 1 %}
+        {% set variacao = ultima.nota_final - primeira.nota_final %}
+        <p style="margin: 2px 0;">Variação: <strong style="color: {{ '#10b981' if variacao >= 0 else '#ef4444' }}">{{ '+' if variacao >= 0 }}{{ variacao | nota }}</strong></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# Notas por dimensão #}
+<div class="cartao">
+  <div class="cab">
+    <h2>Notas por dimensão</h2>
+    <p>Comparação de notas entre as dimensões avaliadas</p>
+  </div>
+  <div class="corpo">{{ grafico_dimensoes }}</div>
+</div>
+
+{# Detalhes por dimensão e critério #}
+<div class="cartao">
+  <div class="cab">
+    <h2>Detalhes por dimensão e critério</h2>
+    <p>Notas e diagnósticos detalhados de cada dimensão e seus critérios</p>
+  </div>
+  <div class="corpo">
+    {% for d in dimensoes %}
+      <div class="dim-bloco">
+        <div class="cab-linha">
+          <div>
+            <h3 style="font-size: 16px;">{{ d.nome }}</h3>
+            <p class="pequeno cinza" style="margin: 2px 0 0;">{{ d.criterios | length }} critérios avaliados</p>
+          </div>
+          <div class="nota-dim" style="color: {{ d.diagnostico | cor }}">
+            <b>{{ d.nota | nota }}</b><span class="pequeno" style="font-weight: 600;">{{ d.diagnostico }}</span>
+          </div>
+        </div>
+        <div class="lista-crit">
+          {% for nome, nota_crit in d.criterios %}
+            <div><span>{{ nome }}</span><b>{{ nota_crit | nota }}</b></div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{# Notas por prática #}
+<div class="cartao">
+  <div class="cab cab-linha">
+    <div>
+      <h2>Notas atribuídas por prática</h2>
+      <p>Detalhamento completo de todas as {{ total_praticas_avaliadas }} práticas avaliadas</p>
+    </div>
+    <div class="acoes nao-imprimir">
+      <button class="botao contorno pequeno" onclick="document.querySelectorAll('details.dim-praticas').forEach(d => d.open = true)">Expandir tudo</button>
+      <button class="botao contorno pequeno" onclick="document.querySelectorAll('details.dim-praticas').forEach(d => d.open = false)">Recolher tudo</button>
+    </div>
+  </div>
+  <div class="corpo">
+    {% for d in dimensoes if d.praticas %}
+      <details class="dim-praticas">
+        <summary>
+          <span style="display: flex; align-items: center;">
+            <span class="ponto" style="background: {{ d.diagnostico | cor }}"></span>
+            <span><strong>{{ d.nome }}</strong><br><span class="pequeno cinza">{{ d.total_praticas }} práticas</span></span>
+          </span>
+          <strong style="color: {{ d.diagnostico | cor }}; font-size: 18px; margin-left: auto;">{{ d.nota | nota }}</strong>
+        </summary>
+        <div class="conteudo">
+          {% for crit, lista in d.praticas.items() %}
+            <div class="crit-praticas">
+              <h4><span>{{ crit }}</span>{% if por_criterio.get(crit) %}<span>Nota: {{ por_criterio[crit].nota | nota }}</span>{% endif %}</h4>
+              <div class="tabela-rolagem">
+                <table class="tabela">
+                  <thead><tr><th>Prática</th><th class="centro" style="width: 70px;">Nível</th><th>Classificação</th><th>Evidência</th></tr></thead>
+                  <tbody>
+                    {% for p in lista %}
+                      <tr>
+                        <td>{{ p.pratica_nome }}</td>
+                        <td class="centro"><span class="bolinha" style="background: {{ COR_NIVEL[p.nivel] }}">{{ p.nivel }}</span></td>
+                        <td style="color: {{ COR_NIVEL[p.nivel] }}; font-weight: 600;">{{ NOME_NIVEL[p.nivel] }}</td>
+                        <td class="pequeno cinza">{{ p.evidencia or "—" }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+
+{# Resumo #}
+<div class="cartao">
+  <div class="cab">
+    <h2>Resumo da avaliação</h2>
+    <p>Distribuição das notas atribuídas e síntese dos resultados</p>
+  </div>
+  <div class="corpo">
+    <h3 style="font-size: 15px; margin-bottom: 12px;">Distribuição de notas por nível</h3>
+    <div class="grade-6" style="margin-bottom: 28px;">
+      {% for n in NIVEIS %}
+        {% set qtd = distribuicao.get(n.nivel, 0) %}
+        <div class="caixa-nivel">
+          <b style="color: {{ COR_NIVEL[n.nivel] }}">{{ qtd }}</b>
+          <small>{{ ((qtd / total_praticas_avaliadas * 100) if total_praticas_avaliadas else 0) | round(1) | string | replace('.', ',') }}%</small>
+          <small style="color: {{ COR_NIVEL[n.nivel] }}; font-weight: 600;">{{ n.descricao }}</small>
+        </div>
+      {% endfor %}
+    </div>
+
+    <h3 style="font-size: 15px; margin-bottom: 12px;">Resumo por dimensão</h3>
+    <div class="tabela-rolagem" style="margin-bottom: 28px;">
+      <table class="tabela">
+        <thead><tr><th>Dimensão</th><th class="centro">Nota</th><th class="centro">Diagnóstico</th><th class="centro">Critérios</th><th class="centro">Práticas</th></tr></thead>
+        <tbody>
+          {% for d in dimensoes %}
+            <tr>
+              <td><strong>{{ d.nome }}</strong></td>
+              <td class="centro" style="color: {{ d.diagnostico | cor }}; font-weight: 700; font-size: 17px;">{{ d.nota | nota }}</td>
+              <td class="centro"><span class="selo" style="background: {{ d.diagnostico | cor }}">{{ d.diagnostico }}</span></td>
+              <td class="centro">{{ d.criterios | length }}</td>
+              <td class="centro">{{ d.total_praticas }}</td>
+            </tr>
+          {% endfor %}
+          <tr class="total">
+            <td>TOTAL / NOTA FINAL</td>
+            <td class="centro" style="color: {{ cor_final }}; font-size: 17px;">{{ r.nota_final | nota }}</td>
+            <td class="centro"><span class="selo" style="background: {{ cor_final }}">{{ r.diagnostico }}</span></td>
+            <td class="centro">{{ por_criterio | length }}</td>
+            <td class="centro">{{ total_praticas_avaliadas }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 15px; margin-bottom: 12px;">Tabela de equivalências MDM</h3>
+    {% with diagnostico_atual = r.diagnostico %}{% include "_equivalencias.html" %}{% endwith %}
+  </div>
+</div>
+
+<div class="acoes nao-imprimir">
+  <button class="botao" onclick="window.print()">🖨 Imprimir relatório</button>
+  <a class="botao contorno" href="{{ url_for('paginas.inicio') }}">Voltar para o início</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Na impressão, abre todas as dimensões para que as práticas apareçam no papel
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.dim-praticas").forEach(d => d.open = true));
+</script>
+{% endblock %}

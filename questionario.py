@@ -30,7 +30,7 @@ def escolher_orgao():
         if len(achados) == 1:
             orgao = achados[0]
             print(f"  -> {orgao['codigo']} - {orgao['sigla']} - {orgao['nome']}")
-            return f"{orgao['codigo']} - {orgao['sigla']}"
+            return orgao["nome"]  # igual às telas web
         if not achados:
             print("  Nenhum órgão encontrado. Tente de novo.")
         else:

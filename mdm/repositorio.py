@@ -210,6 +210,14 @@ def salvar_respondente_pendente(user_id, nome, email, cargo, orgao, processo_sei
     gravar_tabela("respondentes_pendentes", pendentes)
 
 
+def obter_respondente_pendente(user_id):
+    """Dados do respondente da avaliação em andamento (ou None)."""
+    for pendente in ler_tabela("respondentes_pendentes"):
+        if pendente["user_id"] == user_id:
+            return pendente
+    return None
+
+
 def apagar_respondente_pendente(user_id):
     pendentes = [p for p in ler_tabela("respondentes_pendentes") if p["user_id"] != user_id]
     gravar_tabela("respondentes_pendentes", pendentes)
