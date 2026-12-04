@@ -5,7 +5,10 @@ Hierarquia:
 1. Prática: nota de 0 a 5 (dada pelo usuário; 0 = "Não se aplica")
 2. Critério: média das notas das práticas (sem contar as notas 0)
 3. Dimensão: média das notas dos critérios
-4. Nota final MDM: média das notas das dimensões
+4. Nota final MDM: média PONDERADA das notas das dimensões, com o peso de
+   cada dimensão (campo "peso" em dados/dimensoes.json):
+   Governança peso 2, Ambiental peso 1, Social peso 1
+   nota final = (2 x Governança + 1 x Ambiental + 1 x Social) / 4
 
 Diagnóstico pela nota:
 - Otimizado:  nota >= 4.0
@@ -52,9 +55,21 @@ def calcular_nota_dimensao(notas_criterios):
     return media(notas_criterios)
 
 
-def calcular_nota_final(notas_dimensoes):
-    """Média das notas das dimensões."""
-    return media(notas_dimensoes)
+def calcular_nota_final(notas_dimensoes, pesos=None):
+    """
+    Média ponderada das notas das dimensões: soma de (peso x nota) / soma dos pesos.
+    Sem pesos, todas as dimensões valem 1 (média simples).
+    """
+    if not notas_dimensoes:
+        return 0
+    if pesos is None:
+        pesos = [1] * len(notas_dimensoes)
+    if len(pesos) != len(notas_dimensoes):
+        raise ValueError("Cada dimensão precisa de um peso")
+    soma_pesos = sum(pesos)
+    if soma_pesos <= 0:
+        raise ValueError("A soma dos pesos precisa ser maior que zero")
+    return sum(peso * nota for peso, nota in zip(pesos, notas_dimensoes)) / soma_pesos
 
 
 def obter_diagnostico(nota):

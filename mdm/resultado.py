@@ -34,6 +34,7 @@ def calcular_resultado(avaliacoes):
 
     resultados_dimensoes = []
     notas_dimensoes = []
+    pesos_dimensoes = []
     avaliacoes_por_pratica = []
     total_praticas = 0
     praticas_respondidas = 0
@@ -78,15 +79,17 @@ def calcular_resultado(avaliacoes):
 
         nota_dimensao = calcular_nota_dimensao(notas_criterios)
         notas_dimensoes.append(nota_dimensao)
+        pesos_dimensoes.append(dimensao.get("peso", 1))
         resultados_dimensoes.append({
             "dimensao_id": dimensao["id"],
             "dimensao_nome": dimensao["nome"],
+            "peso": dimensao.get("peso", 1),
             "nota": nota_dimensao,
             "diagnostico": obter_diagnostico(nota_dimensao),
             "criterios": resultados_criterios,
         })
 
-    nota_final = calcular_nota_final(notas_dimensoes)
+    nota_final = calcular_nota_final(notas_dimensoes, pesos_dimensoes)
     percentual = praticas_respondidas / total_praticas * 100 if total_praticas else 0
 
     return {
@@ -118,6 +121,7 @@ def finalizar_avaliacao(user_id, respondente):
         por_dimensao[dimensao["dimensao_nome"]] = {
             "nota": dimensao["nota"],
             "diagnostico": dimensao["diagnostico"],
+            "peso": dimensao["peso"],
         }
         for criterio in dimensao["criterios"]:
             por_criterio[criterio["criterio_nome"]] = {"nota": criterio["nota"]}

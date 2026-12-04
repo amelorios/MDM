@@ -149,3 +149,4 @@ def test_relatorio_de_modelo_anterior_abre_sem_matriz(pasta, monkeypatch):
     assert "modelo MDM anterior" in html
     assert "1.1.1 Prática antiga" in html  # notas da época continuam no relatório
     assert "Matriz de KPAs do MDM" not in html
+    assert "antes dos pesos por dimensão" in html  # nota antiga foi média simples

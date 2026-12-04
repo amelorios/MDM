@@ -160,7 +160,7 @@
       <div class="dim-bloco">
         <div class="cab-linha">
           <div>
-            <h3 style="font-size: 16px;">{{ d.nome }}</h3>
+            <h3 style="font-size: 16px;">{{ d.nome }}{% if d.peso %} <span class="pequeno cinza" style="font-weight: 400;">· peso {{ d.peso }}</span>{% endif %}</h3>
             <p class="pequeno cinza" style="margin: 2px 0 0;">{{ d.criterios | length }} critérios avaliados</p>
           </div>
           <div class="nota-dim" style="color: {{ d.diagnostico | cor }}">
@@ -248,11 +248,12 @@
     <h3 style="font-size: 15px; margin-bottom: 12px;">Resumo por dimensão</h3>
     <div class="tabela-rolagem" style="margin-bottom: 28px;">
       <table class="tabela">
-        <thead><tr><th>Dimensão</th><th class="centro">Nota</th><th class="centro">Diagnóstico</th><th class="centro">Critérios</th><th class="centro">Práticas</th></tr></thead>
+        <thead><tr><th>Dimensão</th><th class="centro">Peso</th><th class="centro">Nota</th><th class="centro">Diagnóstico</th><th class="centro">Critérios</th><th class="centro">Práticas</th></tr></thead>
         <tbody>
           {% for d in dimensoes %}
             <tr>
               <td><strong>{{ d.nome }}</strong></td>
+              <td class="centro">{{ d.peso if d.peso else "—" }}</td>
               <td class="centro" style="color: {{ d.diagnostico | cor }}; font-weight: 700; font-size: 17px;">{{ d.nota | nota }}</td>
               <td class="centro"><span class="selo" style="background: {{ d.diagnostico | cor }}">{{ d.diagnostico }}</span></td>
               <td class="centro">{{ d.criterios | length }}</td>
@@ -261,6 +262,7 @@
           {% endfor %}
           <tr class="total">
             <td>TOTAL / NOTA FINAL</td>
+            <td class="centro">{{ dimensoes | map(attribute="peso") | select | sum or "—" }}</td>
             <td class="centro" style="color: {{ cor_final }}; font-size: 17px;">{{ r.nota_final | nota }}</td>
             <td class="centro"><span class="selo" style="background: {{ cor_final }}">{{ r.diagnostico }}</span></td>
             <td class="centro">{{ por_criterio | length }}</td>
@@ -269,6 +271,15 @@
         </tbody>
       </table>
     </div>
+    {% if dimensoes | selectattr("peso") | list | length == dimensoes | length %}
+      <p class="pequeno cinza" style="margin: -18px 0 28px;">
+        Nota final = média ponderada das dimensões:
+        ({% for d in dimensoes %}{{ d.peso }} × {{ d.nota | nota }}{{ " + " if not loop.last }}{% endfor %})
+        ÷ {{ dimensoes | sum(attribute="peso") }} = <strong>{{ r.nota_final | nota }}</strong>
+      </p>
+    {% else %}
+      <p class="pequeno cinza" style="margin: -18px 0 28px;">Avaliação feita antes dos pesos por dimensão: a nota final é a média simples das dimensões.</p>
+    {% endif %}
 
     <h3 style="font-size: 15px; margin-bottom: 12px;">Tabela de equivalências MDM</h3>
     {% with diagnostico_atual = r.diagnostico %}{% include "_equivalencias.html" %}{% endwith %}

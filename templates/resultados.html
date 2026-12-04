@@ -46,12 +46,15 @@
 </div>
 
 <div class="cartao">
-  <div class="cab"><h2>Detalhes por dimensão</h2></div>
+  <div class="cab">
+    <h2>Detalhes por dimensão</h2>
+    <p>Nota final = ({% for d in r.dimensoes %}{{ d.peso }} × {{ d.dimensao_nome.split(". ", 1)[-1].title() }}{{ " + " if not loop.last }}{% endfor %}) ÷ {{ r.dimensoes | sum(attribute="peso") }}</p>
+  </div>
   <div class="corpo">
     {% for d in r.dimensoes %}
       <div class="dim-bloco">
         <div class="cab-linha">
-          <h3 style="font-size: 16px;">{{ d.dimensao_nome }}</h3>
+          <h3 style="font-size: 16px;">{{ d.dimensao_nome }} <span class="pequeno cinza" style="font-weight: 400;">· peso {{ d.peso }}</span></h3>
           <div class="nota-dim" style="color: {{ d.diagnostico | cor }}">
             <b>{{ d.nota | nota }}</b><span class="pequeno" style="font-weight: 600;">{{ d.diagnostico }}</span>
           </div>

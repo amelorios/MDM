@@ -78,7 +78,10 @@ python api.py
 1. Cada **prática** recebe uma nota de 0 a 5 (0 = "Não se aplica").
 2. **Critério** = média das práticas, **sem contar as notas 0**.
 3. **Dimensão** = média dos critérios.
-4. **Nota final** = média das dimensões.
+4. **Nota final** = média **ponderada** das dimensões: Governança tem peso 2, Ambiental peso 1
+   e Social peso 1, ou seja, nMDM = (2 × Governança + 1 × Ambiental + 1 × Social) ÷ 4.
+   Os pesos ficam no campo `peso` de `dados/dimensoes.json`. As avaliações finalizadas
+   antes dos pesos mantêm a nota da época (média simples) e o relatório avisa isso.
 5. **Diagnóstico**: 4 ou mais = Otimizado; de 3 a 3,99 = Sustentado; de 2 a 2,99 = Básico; abaixo de 2 = Limitado.
 
 ## Nível de maturidade e matriz de KPAs

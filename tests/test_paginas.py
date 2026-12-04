@@ -79,6 +79,8 @@ def test_avaliacao_completa(navegador):
     assert "Ana Souza" in relatorio
     assert "Ata do CIG" in relatorio
     assert "<svg" in relatorio  # gráficos
+    assert "Nota final = média ponderada das dimensões" in relatorio
+    assert "(2 × 4,00 + 1 × 4,00 + 1 × 4,00)" in relatorio
 
     # 5. Depois de finalizar, não há mais avaliação pendente
     inicio = navegador.get("/").get_data(as_text=True)

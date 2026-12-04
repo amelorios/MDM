@@ -45,6 +45,14 @@ def main():
     if modelo_atual["versao"] == nova_versao:
         sys.exit(f"O modelo atual já se chama {nova_versao}. Escolha outro nome de versão.")
 
+    # A planilha não traz os pesos das dimensões: mantém os atuais, pelo nome da dimensão
+    pesos = {d["nome"]: d.get("peso", 1) for d in json.loads((PASTA_DADOS / "dimensoes.json").read_text(encoding="utf-8"))}
+    for dimensao in dimensoes:
+        if dimensao["nome"] not in pesos:
+            print(f"Atenção: a dimensão {dimensao['nome']!r} é nova e ficou com peso 1. "
+                  "Ajuste o campo \"peso\" em dados/dimensoes.json se precisar.")
+        dimensao["peso"] = pesos.get(dimensao["nome"], 1)
+
     # Preserva textos de níveis já preenchidos, para práticas com o mesmo texto
     antigas = json.loads((PASTA_DADOS / "praticas.json").read_text(encoding="utf-8"))
     niveis_por_texto = {p["nome"].split(" ", 1)[1]: p["nivel_descricoes"] for p in antigas if p.get("nivel_descricoes")}

@@ -30,6 +30,20 @@ def test_nivel_zero_fica_fora_da_media():
     assert calcular_nota_criterio([0, 1, 0, 5, 0]) == 3
 
 
+def test_nota_final_ponderada():
+    # Governança peso 2, Ambiental peso 1, Social peso 1
+    assert calcular_nota_final([4, 2, 2], [2, 1, 1]) == 3.0      # (8 + 2 + 2) / 4
+    assert calcular_nota_final([3, 5, 1], [2, 1, 1]) == 3.0      # (6 + 5 + 1) / 4
+    assert calcular_nota_final([4, 2, 2]) == pytest.approx(8 / 3)  # sem pesos: média simples
+    with pytest.raises(ValueError):
+        calcular_nota_final([4, 2], [2, 1, 1])
+
+
+def test_pesos_das_dimensoes():
+    pesos = {d["nome"]: d["peso"] for d in repositorio.ler_tabela("dimensoes")}
+    assert pesos == {"1. GOVERNANÇA": 2, "2. AMBIENTAL": 1, "3. SOCIAL": 1}
+
+
 def test_media_de_dimensao_e_final():
     assert calcular_nota_dimensao([2, 3, 4]) == 3
     assert calcular_nota_dimensao([]) == 0
@@ -89,6 +103,17 @@ def test_tudo_nota_4_da_otimizado():
     assert resultado["diagnostico"] == "Otimizado"
     assert resultado["percentual_conclusao"] == 100
     assert [d["dimensao_nome"] for d in resultado["dimensoes"]] == ["1. GOVERNANÇA", "2. AMBIENTAL", "3. SOCIAL"]
+
+
+def test_resultado_usa_os_pesos():
+    """Governança toda 5, Ambiental e Social todas 1: (2x5 + 1 + 1) / 4 = 3,0 (média simples daria 2,33)."""
+    praticas = repositorio.ler_tabela("praticas")
+    avaliacoes = [{"pratica_id": p["id"], "nivel": 5 if p["dimensao_id"] == 1 else 1} for p in praticas]
+    resultado = calcular_resultado(avaliacoes)
+    assert [d["nota"] for d in resultado["dimensoes"]] == [5, 1, 1]
+    assert [d["peso"] for d in resultado["dimensoes"]] == [2, 1, 1]
+    assert resultado["nota_final"] == 3.0
+    assert resultado["diagnostico"] == "Sustentado"
 
 
 def test_nao_respondido_e_nao_se_aplica():

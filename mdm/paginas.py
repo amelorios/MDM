@@ -244,7 +244,7 @@ def relatorio(resultado_id):
     for nome, valor in por_dimensao.items():
         criterios = [(c, v["nota"]) for c, v in por_criterio.items() if _prefixo(c) == _prefixo(nome)]
         dimensoes.append({
-            "nome": nome, "nota": valor["nota"], "diagnostico": valor["diagnostico"],
+            "nome": nome, "nota": valor["nota"], "diagnostico": valor["diagnostico"], "peso": valor.get("peso"),
             "criterios": criterios, "praticas": agrupado.get(nome, {}),
             "total_praticas": sum(len(lista) for lista in agrupado.get(nome, {}).values()),
         })
