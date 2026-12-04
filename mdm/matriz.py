@@ -26,8 +26,9 @@ Como se calcula:
 3. Nível do órgão = o menor nível entre os elementos.
 """
 
-from . import repositorio
 from .calculo import media
+from . import repositorio
+from .modelo import e_versao_atual
 
 SITUACOES = {
     "I": {"nome": "Institucionalizada", "cor": "#047857"},
@@ -44,8 +45,14 @@ CORES_NIVEL = {1: "#94a3b8", 2: "#bfdbfe", 3: "#60a5fa", 4: "#2563eb", 5: "#1e3a
 SOBE = ("I", "A", "NA")
 
 
-def carregar_matriz():
-    """Lê dados/kpas.json (elementos, níveis e KPAs)."""
+def carregar_matriz(versao=None):
+    """
+    Lê a matriz (elementos, níveis e KPAs) de dados/kpas.json.
+    Ela só vale para o modelo atual (CBMDF): para um resultado feito num modelo
+    anterior, devolve None, porque os códigos das práticas são outros.
+    """
+    if not e_versao_atual(versao):
+        return None
     return repositorio.ler_tabela("kpas")
 
 
@@ -96,13 +103,13 @@ def nivel_do_elemento(situacoes_por_nivel):
     return 5 if base_institucionalizada and topo_atendido else 4
 
 
-def calcular_matriz(avaliacoes_por_pratica):
+def calcular_matriz(avaliacoes_por_pratica, versao=None):
     """
-    Recebe a lista "avaliacoes_por_pratica" de um resultado e devolve tudo o que
-    as telas precisam: situação de cada KPA, nível de cada elemento, nível do
-    órgão e as KPAs do próximo degrau.
+    Recebe a lista "avaliacoes_por_pratica" de um resultado (e a versão do modelo
+    em que ele foi feito) e devolve tudo o que as telas precisam: situação de cada
+    KPA, nível de cada elemento, nível do órgão e as KPAs do próximo degrau.
     """
-    matriz = carregar_matriz()
+    matriz = carregar_matriz(versao)
     if not matriz:
         return None
     nota_por_codigo = {codigo_da_pratica(a): a["nivel"] for a in avaliacoes_por_pratica}

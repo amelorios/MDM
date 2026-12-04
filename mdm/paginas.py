@@ -16,6 +16,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from . import repositorio
 from .calculo import NIVEIS_MATURIDADE, obter_cor_diagnostico
+from .modelo import e_versao_atual, versao_do_resultado
 from .graficos import grafico_barras, grafico_linha
 from .matriz import CORES_NIVEL as CORES_NIVEL_MATRIZ, SITUACOES as SITUACOES_KPA, calcular_matriz
 from .respondente import validar_respondente
@@ -204,7 +205,7 @@ def dashboard():
                                texto="Finalize uma avaliação para ver o dashboard.")
     linha = grafico_linha([(filtro_data(r["created_at"]), r["nota_final"]) for r in meus])
     # Matriz de KPAs de cada avaliação (a última aparece completa na tela)
-    matrizes = {r["id"]: calcular_matriz(r.get("avaliacoes_por_pratica") or []) for r in meus}
+    matrizes = {r["id"]: calcular_matriz(r.get("avaliacoes_por_pratica") or [], versao_do_resultado(r)) for r in meus}
     return render_template("dashboard.html", resultados=meus, grafico=linha,
                            evolucao=meus[-1]["nota_final"] - meus[0]["nota_final"],
                            matrizes=matrizes, matriz=matrizes[meus[-1]["id"]])
@@ -258,7 +259,8 @@ def relatorio(resultado_id):
     return render_template(
         "relatorio.html",
         r=r,
-        matriz=calcular_matriz(praticas),
+        matriz=calcular_matriz(praticas, versao_do_resultado(r)),
+        modelo_anterior=not e_versao_atual(versao_do_resultado(r)),
         dimensoes=dimensoes,
         por_criterio=por_criterio,
         total_praticas_avaliadas=len(praticas),

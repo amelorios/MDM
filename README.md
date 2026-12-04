@@ -27,11 +27,12 @@ recebe um número guardado num cookie.
 MDM/
 ├── dados/                      tabelas em JSON
 │   ├── dimensoes.json          3 dimensões (Governança, Ambiental, Social)
-│   ├── criterios.json          31 critérios
-│   ├── praticas.json           90 práticas (com o código, ex.: "1.1.1")
+│   ├── modelo.json             versão do modelo em uso (CBMDF-2026)
+│   ├── criterios.json          25 critérios
+│   ├── praticas.json           79 práticas (com o código, ex.: "1.1.1")
 │   ├── orgaos.json             105 órgãos do GDF
 │   ├── niveis_maturidade.json  níveis 0 a 5
-│   ├── kpas.json               matriz de KPAs: 6 elementos × níveis 2 a 5, 37 KPAs
+│   ├── kpas.json               matriz de KPAs: 6 elementos × níveis 2 a 5, 35 KPAs
 │   └── diagnosticos.json       faixas de nota (Otimizado, Sustentado, Básico, Limitado)
 ├── mdm/
 │   ├── calculo.py              regras de cálculo          (era shared/mdm.ts)
@@ -46,7 +47,8 @@ MDM/
 ├── static/estilo.css           visual das telas
 ├── questionario.py             questionário no terminal
 ├── api.py                      inicia o sistema (telas + API) (era server/routers.ts)
-├── scripts/importar_planilha.py atualiza os JSON a partir da planilha de avaliação
+├── scripts/importar_planilha.py troca o modelo pelo de uma planilha
+├── scripts/atualizar_google_cloud.sh publica a versão do GitHub no Google Cloud
 └── tests/                      testes                     (era server/mdm.test.ts)
 ```
 
@@ -85,11 +87,16 @@ Além da nota final, o Dashboard e o Relatório mostram o **nível de maturidade
 numa escada de 5 níveis inspirada no CMM e no IA-CM: 1 Inicial, 2 Estruturado,
 3 Integrado, 4 Gerenciado e 5 Otimizado.
 
-As 90 práticas do questionário estão agrupadas em **37 KPAs** (Áreas-Chave de Processo),
+As 79 práticas do questionário estão agrupadas em **35 KPAs** (Áreas-Chave de Processo),
 organizadas numa matriz de **6 elementos** (Liderança, Estratégia, Controle, Integridade,
 Ambiental, Social) × **níveis 2 a 5**. A matriz fica em `dados/kpas.json`: para mudar
 quais práticas formam cada KPA, edite a lista `praticas` (pelo código, ex.: `"1.1.1"`).
 Cada prática deve aparecer em uma única KPA (o teste `tests/test_matriz.py` confere).
+No modelo CBMDF, o elemento **Controle** não tem KPA no nível 5: a prática que formava a
+antiga C5.1 (gestão de riscos das práticas de governança) saiu do modelo. A KPA A3.2
+(redução de consumo) também saiu, pelo mesmo motivo; os indicadores de consumo continuam
+na A4.1. Sem KPA no nível 5, o elemento chega ao 5 quando as KPAs dos níveis 2 a 4 estão
+institucionalizadas.
 
 1. **Situação da KPA**, pelas notas das suas práticas (sem as notas 0):
    - Institucionalizada: média ≥ 4,5 e menor nota ≥ 4
@@ -135,23 +142,43 @@ nota alta ("Otimizado") e ainda estar no nível 2, se alguma KPA de base estiver
   navegador é um usuário (cookie) e a API aceita o cabeçalho `X-User-Id`.
 - **Telas**: refeitas em HTML (Flask + Jinja), com o mesmo fluxo e visual do original.
   A exportação para Excel não foi feita; o relatório pode ser salvo em PDF pelo botão Imprimir.
-- **Lista de práticas**: vem da planilha *Avaliação MDM SEEC 2026*, e não mais dos scripts
-  do repositório (só 16 das 89 práticas antigas tinham o mesmo texto). São 90 práticas, com
-  acentos e com a fórmula de cada indicador. O cálculo foi conferido com a planilha: dá
-  exatamente as mesmas notas (autoavaliação 3,6705 e avaliação externa 3,1720).
+- **Modelo em uso: CBMDF-2026**, da planilha *Avaliação_evidências_CBMDF.xlsx*: 3 dimensões,
+  25 critérios (16 em Governança, 4 em Ambiental, 5 em Social) e 79 práticas, com o texto
+  exatamente como na planilha (só os espaços duplos foram tirados e a quebra de linha do
+  critério 1.1 virou " - "). É o único formato de planilha aceito pelo sistema. A planilha
+  não traz fórmulas; o cálculo segue as regras descritas em "Regras de cálculo".
 - **Textos dos níveis por prática** (`nivel_descricoes`): ainda estão `null`. Eles vinham da
   planilha *MDM-GPEMLISTA.xlsx*, que não está no repositório.
 - **Processo SEI**: além de obrigatório, agora é conferido o formato `00000-00000000/0000-00`.
-- Os ids foram renumerados (dimensões 1 a 3, critérios 1 a 31, práticas 1 a 90). Use o campo
-  `codigo` da prática para cruzar com outras fontes, porque as notas gravadas no MySQL antigo
-  apontam para a lista antiga de práticas.
+- Os ids são renumerados a cada modelo (hoje: práticas 1 a 79). Use o campo `codigo` da
+  prática para cruzar com outras fontes.
 
-## Atualizar as práticas a partir de uma planilha
+## Trocar o modelo (práticas) a partir de uma planilha
+
+O único formato aceito é o da planilha do CBMDF (*Avaliação_evidências_CBMDF.xlsx*):
+
+| | A | B | C |
+|---|---|---|---|
+| **Linha 1** | DIMENSÃO | CRITÉRIO | PRÁTICAS |
+| **Linha 2 em diante** | dimensão (pode ser mesclada) | critério (pode ser mesclado) | uma prática por linha, começando pelo código (ex.: `1.1.1 ...`) |
 
 ```bash
 pip install openpyxl
-python scripts/importar_planilha.py "Avaliação MDM SEEC 2026.xlsx"
+python scripts/importar_planilha.py "Avaliação_evidências_CBMDF.xlsx" CBMDF-2027
 ```
+
+O último argumento é o nome da nova versão do modelo. Se a planilha estiver em outro
+formato, o script para e explica o que está errado.
+
+Depois de trocar o modelo, revise `dados/kpas.json`: cada prática precisa estar em uma única
+KPA (o teste `tests/test_matriz.py` avisa o que falta).
+
+O que acontece com os dados quando o sistema inicia com um modelo novo (`mdm/migracao.py`):
+- **Avaliações finalizadas**: não mudam. O relatório mostra as notas da época; o nível de
+  maturidade e a matriz de KPAs aparecem só nas avaliações do modelo atual.
+- **Avaliações em andamento**: as notas são apagadas, porque os números das práticas mudam
+  e a nota ficaria na prática errada. Antes, é feita uma cópia em
+  `avaliacoes_backup_<versão>.json`. Os dados do respondente continuam preenchidos.
 
 ## Rodar no Google Cloud
 
@@ -225,6 +252,20 @@ Por que essas opções:
   login com conta Google (seção abaixo), e não o acesso público.
 - **`--update-env-vars`** (e não `--set-env-vars`): acrescenta a variável sem apagar as
   outras, como as do login Google.
+
+### Atualizar o sistema (depois da primeira publicação)
+
+No Cloud Shell, rode:
+
+```bash
+cd ~/MDM
+git pull
+bash scripts/atualizar_google_cloud.sh
+```
+
+O script baixa a versão nova do GitHub, roda os testes (se algum falhar, não publica),
+copia os dados do bucket para `~/mdm-copias/` no Cloud Shell, publica no Cloud Run sem
+mexer no login, no bucket e nas variáveis, e confere se tudo continua configurado.
 
 ### Login com conta Google (IAP)
 

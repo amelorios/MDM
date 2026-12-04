@@ -72,6 +72,8 @@
                          title="{{ k.situacao_nome }}{% if k.media is not none %} · média {{ k.media | nota }}, menor nota {{ k.menor }}{% endif %} · práticas {{ k.praticas | join(', ') }}">
                       <b>{{ k.codigo }}</b> {{ k.nome }}
                     </div>
+                  {% else %}
+                    <span class="cinza" title="Não há KPA deste elemento neste nível">—</span>
                   {% endfor %}
                 </td>
               {% endfor %}

@@ -47,6 +47,10 @@
 </div>
 
 {# Nível de maturidade e matriz de KPAs #}
+{% if modelo_anterior %}
+<div class="aviso info">Esta avaliação foi feita num modelo MDM anterior ao do CBMDF. As notas abaixo são as da época;
+  o nível de maturidade e a matriz de KPAs não são mostrados, porque valem só para o modelo atual.</div>
+{% endif %}
 {% include "_matriz_kpas.html" %}
 
 {% if matriz %}

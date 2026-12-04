@@ -29,15 +29,17 @@ def test_cada_pratica_esta_em_uma_unica_kpa():
     codigos = [p["codigo"] for p in repositorio.ler_tabela("praticas")]
     usados = [c for k in carregar_matriz()["kpas"] for c in k["praticas"]]
     assert sorted(usados) == sorted(codigos)
-    assert len(usados) == len(set(usados)) == 90
+    assert len(usados) == len(set(usados)) == 79
 
 
-def test_cada_elemento_tem_kpa_em_todos_os_niveis():
+def test_cada_elemento_tem_kpa_nos_niveis_esperados():
     matriz = carregar_matriz()
-    assert len(matriz["kpas"]) == 37
+    assert len(matriz["kpas"]) == 35
     for e in matriz["elementos"]:
         niveis = {k["nivel"] for k in matriz["kpas"] if k["elemento"] == e["sigla"]}
-        assert niveis == {2, 3, 4, 5}, e["sigla"]
+        # No modelo CBMDF não há prática para a KPA C5.1 (riscos das práticas de governança)
+        esperado = {2, 3, 4} if e["sigla"] == "C" else {2, 3, 4, 5}
+        assert niveis == esperado, e["sigla"]
 
 
 # ---------------- Regras ----------------
@@ -75,9 +77,9 @@ def test_tudo_5_chega_ao_nivel_5():
 def test_tudo_4_fica_no_nivel_4():
     m = calcular_matriz(avaliacoes(4))
     assert m["nivel"] == 4
-    # Para o nível 5: as 31 KPAs dos níveis 2 a 4 precisam ser institucionalizadas
-    # (as 6 do nível 5 já estão atendidas com nota 4)
-    assert len(m["proximo_degrau"]) == 31
+    # Para o nível 5: as 30 KPAs dos níveis 2 a 4 precisam ser institucionalizadas
+    # (as 5 do nível 5 já estão atendidas com nota 4)
+    assert len(m["proximo_degrau"]) == 30
     assert all(k["nivel"] < 5 for k in m["proximo_degrau"])
 
 
@@ -92,6 +94,12 @@ def test_uma_pratica_fraca_no_nivel_2_segura_o_orgao():
 def test_resultado_antigo_sem_codigo_da_pratica():
     assert calcular_matriz(avaliacoes(5, formato_antigo=True))["nivel"] == 5
 
+
+
+def test_resultado_de_modelo_anterior_nao_tem_matriz():
+    """A matriz só vale para o modelo atual (CBMDF): os códigos das práticas mudam entre modelos."""
+    assert calcular_matriz(avaliacoes(5), "MODELO-ANTERIOR") is None
+    assert calcular_matriz(avaliacoes(5), "CBMDF-2026")["nivel"] == 5
 
 def test_relatorio_e_dashboard_mostram_a_matriz(navegador):  # noqa: F811
     navegador.post("/respondente", data=RESPONDENTE)

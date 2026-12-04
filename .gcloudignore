@@ -10,3 +10,5 @@ dados/avaliacoes.json
 dados/resultados.json
 dados/respondentes_pendentes.json
 dados/.chave_secreta
+dados/.modelo_versao
+dados/avaliacoes_backup_*.json

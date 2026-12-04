@@ -5,6 +5,7 @@ Questionnaire.tsx fazia antes de chamar saveResultado).
 """
 
 from . import repositorio
+from .modelo import versao_atual
 from .calculo import (
     calcular_nota_criterio,
     calcular_nota_dimensao,
@@ -123,6 +124,7 @@ def finalizar_avaliacao(user_id, respondente):
 
     registro = {
         "user_id": user_id,
+        "modelo_versao": versao_atual(),  # em qual modelo MDM a avaliação foi feita
         "respondent_name": respondente.get("name"),
         "respondent_email": respondente.get("email"),
         "respondent_cargo": respondente.get("cargo"),

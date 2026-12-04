@@ -1,18 +1,25 @@
 """
-Atualiza dados/dimensoes.json, criterios.json e praticas.json a partir da
-planilha de avaliação MDM (ex.: "Avaliação MDM SEEC 2026.xlsx").
+Atualiza o modelo MDM (dimensões, critérios e práticas) a partir de uma
+planilha no formato do CBMDF ("Avaliação_evidências_CBMDF.xlsx").
 
 Uso:
     pip install openpyxl
-    python scripts/importar_planilha.py "caminho/da/planilha.xlsx"
+    python scripts/importar_planilha.py "Avaliação_evidências_CBMDF.xlsx" CBMDF-2027
 
-A planilha precisa ter, a partir da linha 6: coluna B = dimensão,
-C = critério, D = prática e K = código da prática (ex.: "1.1.1").
-Atenção: os ids são renumerados (1, 2, 3...), então apague
-dados/avaliacoes.json se ele tiver notas de uma lista antiga de práticas.
+O segundo argumento é o nome da nova versão do modelo (sem espaços).
+
+O formato da planilha está descrito em scripts/ler_planilha.py.
+Depois de importar, revise dados/kpas.json: cada prática precisa estar em
+uma única KPA (o teste tests/test_matriz.py avisa o que falta).
+
+Quando o sistema iniciar com o modelo novo, as avaliações em andamento são
+descartadas, com cópia de segurança (veja mdm/migracao.py). As avaliações já
+finalizadas não mudam.
 """
 import json
+import re
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,29 +28,36 @@ from ler_planilha import ler  # noqa: E402
 PASTA_DADOS = Path(__file__).resolve().parent.parent / "dados"
 
 
-def gravar(nome, linhas):
+def gravar(nome, conteudo):
     with open(PASTA_DADOS / f"{nome}.json", "w", encoding="utf-8") as arquivo:
-        json.dump(linhas, arquivo, ensure_ascii=False, indent=2)
+        json.dump(conteudo, arquivo, ensure_ascii=False, indent=2)
         arquivo.write("\n")
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3 or not re.fullmatch(r"[A-Za-z0-9_.-]+", sys.argv[2]):
         print(__doc__)
         sys.exit(1)
-    dimensoes, criterios, praticas, _notas = ler(sys.argv[1])
+    planilha, nova_versao = sys.argv[1], sys.argv[2]
+    dimensoes, criterios, praticas = ler(planilha)
 
-    # Preserva textos de níveis que já tenham sido preenchidos, pelo código da prática
-    antigas = {p.get("codigo"): p for p in json.loads((PASTA_DADOS / "praticas.json").read_text(encoding="utf-8"))}
+    modelo_atual = json.loads((PASTA_DADOS / "modelo.json").read_text(encoding="utf-8"))
+    if modelo_atual["versao"] == nova_versao:
+        sys.exit(f"O modelo atual já se chama {nova_versao}. Escolha outro nome de versão.")
+
+    # Preserva textos de níveis já preenchidos, para práticas com o mesmo texto
+    antigas = json.loads((PASTA_DADOS / "praticas.json").read_text(encoding="utf-8"))
+    niveis_por_texto = {p["nome"].split(" ", 1)[1]: p["nivel_descricoes"] for p in antigas if p.get("nivel_descricoes")}
     for pratica in praticas:
-        anterior = antigas.get(pratica["codigo"])
-        if anterior and anterior.get("nivel_descricoes"):
-            pratica["nivel_descricoes"] = anterior["nivel_descricoes"]
+        pratica["nivel_descricoes"] = niveis_por_texto.get(pratica["nome"].split(" ", 1)[1])
 
     gravar("dimensoes", dimensoes)
     gravar("criterios", criterios)
     gravar("praticas", praticas)
-    print(f"{len(dimensoes)} dimensões, {len(criterios)} critérios e {len(praticas)} práticas gravados.")
+    gravar("modelo", {"versao": nova_versao, "planilha": Path(planilha).name,
+                      "importado_em": date.today().isoformat()})
+    print(f"Modelo {nova_versao}: {len(dimensoes)} dimensões, {len(criterios)} critérios e "
+          f"{len(praticas)} práticas.")
 
 
 if __name__ == "__main__":

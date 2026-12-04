@@ -18,6 +18,7 @@ from datetime import timedelta
 from flask import Flask, abort, g, jsonify, render_template, request
 
 from mdm import repositorio
+from mdm.migracao import migrar_avaliacoes
 from mdm.paginas import paginas
 from mdm.respondente import validar_respondente
 from mdm.resultado import calcular_resultado_do_usuario, finalizar_avaliacao
@@ -48,6 +49,9 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=31)
 app.register_blueprint(paginas)  # as telas (mdm/paginas.py)
+
+# Se o modelo MDM mudou desde a última vez, ajusta as avaliações em andamento
+migrar_avaliacoes()
 
 
 @app.before_request

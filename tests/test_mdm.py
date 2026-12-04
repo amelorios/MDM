@@ -51,15 +51,15 @@ def test_diagnostico(nota, esperado):
 
 def test_estrutura_do_questionario():
     assert len(repositorio.ler_tabela("dimensoes")) == 3
-    assert len(repositorio.ler_tabela("criterios")) == 31
-    assert len(repositorio.ler_tabela("praticas")) == 90
+    assert len(repositorio.ler_tabela("criterios")) == 25
+    assert len(repositorio.ler_tabela("praticas")) == 79
 
 
 def test_codigos_das_praticas():
     praticas = repositorio.ler_tabela("praticas")
     criterios = {c["id"]: c for c in repositorio.ler_tabela("criterios")}
     codigos = [p["codigo"] for p in praticas]
-    assert len(set(codigos)) == 90  # nenhum código repetido
+    assert len(set(codigos)) == 79  # nenhum código repetido
     for pratica in praticas:
         criterio = criterios[pratica["criterio_id"]]
         assert pratica["nome"].startswith(pratica["codigo"] + " ")
@@ -96,9 +96,9 @@ def test_nao_respondido_e_nao_se_aplica():
     resultado = calcular_resultado([{"pratica_id": 1, "nivel": 5}, {"pratica_id": 2, "nivel": 0}])
     governanca = resultado["dimensoes"][0]
     assert governanca["criterios"][0]["nota"] == 5          # critério 1.1
-    assert governanca["nota"] == pytest.approx(5 / 18)      # 18 critérios na dimensão
+    assert governanca["nota"] == pytest.approx(5 / 16)      # 16 critérios na dimensão
     assert resultado["praticas_respondidas"] == 2
-    assert resultado["total_praticas"] == 90
+    assert resultado["total_praticas"] == 79
 
 
 # ---------------- Respondente ----------------
